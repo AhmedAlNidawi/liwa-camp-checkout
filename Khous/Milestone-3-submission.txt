@@ -1,0 +1,21 @@
+FALCON LABS — COMMUNITY — Khous Maker Card
+Team: Obaid Alzaabi (team leader), Ahmed Al Nidawi, Mohamed Ali Al Remeithi
+Deadline: 15 December 2026, 23:59 UAE time
+
+FIELD 1 — GITHUB REPOSITORY
+https://github.com/O-Alzaabi/khous-maker-card
+
+FIELD 2 — WHAT WORKS AND WHO TESTED IT
+Copy the paragraph below and add the real testing observations before submitting.
+
+Our working core is Khous Maker Card, a browser prototype for connecting Liwa craft customers with the maker of a handmade product. Visitors enter a product code, view the corresponding fictional artisan and product, write a custom request, preview and confirm a demo enquiry. The correct artisan inbox receives the enquiry; the maker can record a response and proposal status. Automated browser checks passed invalid-code handling, preview, routing, inbox separation and reply saving with in-memory storage, without uncaught page errors. Artisan profiles and contact details are fictional. No real messages, orders or payments are processed. Storage across browser reloads has not been verified.
+
+Tester 1: [outside-team role; actual task/result; feedback]
+Tester 2: [outside-team role; actual task/result; feedback]
+What we learned: [actual findings and proposed or implemented improvements]
+
+FIELD 3 — YOUR WORKING CORE
+Upload Working-core-demo.mp4 to the repository. Then open the uploaded video in a private browser window and confirm it plays. Submit the actual accessible link. Expected file URL, not verified: https://github.com/O-Alzaabi/khous-maker-card/blob/main/Working-core-demo.mp4
+Alternative: publish the HTML files using GitHub Pages and confirm the live link works.
+
+DO NOT submit placeholders or treat the team or automated tests as independent testers.

@@ -1,0 +1,5 @@
+Recorded prior automated browser checks (not rerun during packaging)
+PASS Khous invalid-code handling, enquiry preview, routing, inbox isolation and reply (in-memory fallback)
+Uncaught page errors: [] (combined test run)
+Browser used in-memory fallback; localStorage persistence not validated.
+Automated testing does not count as independent human testing.
