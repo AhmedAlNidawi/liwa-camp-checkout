@@ -1,0 +1,14 @@
+CleanCheck: automated browser checks
+15 December 2026, Chrome, at phone size (390 x 844) and laptop size (1280 x 900)
+
+PASS  The guide shows the right instruction at each of the seven steps
+PASS  A littered sample scene fails, lists what was left, and the deposit stays held
+PASS  The dashboard shows campsite TM-A-014 as flagged
+PASS  A clean rescan passes and the simulated deposit is returned
+PASS  The dashboard shows campsite TM-A-014 as verified clean
+PASS  The guide is also shown in Arabic
+PASS  No sideways scrolling at either size
+Page errors: none
+
+Not checked: AI analysis of uploaded photos (outside scripts were blocked during these checks) and the separate console.html screen.
+These are technical checks. They are not human testing.

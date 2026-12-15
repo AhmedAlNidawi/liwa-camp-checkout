@@ -1,32 +1,48 @@
-# CleanCheck — Liwa Camp Checkout
-Falcon Labs · Environment · First design
+# CleanCheck
 
+Falcon Labs · Tatweer 2026 · Environment track · Milestone 3
 
-## Camper view · Site TM-07
-Walk around the pitch and its edges. Collect packaging and bottles. Take two wide photos of the pitch from opposite sides. Keep people and vehicle plates outside the frame.
+**Team:** Obaid Alzaabi (team leader), Ahmed Al Nidawi, Mohamed Ali Al Remeithi
 
+## What it is
 
-[Add first view] [Add opposite view] [Request checkout]
+Litter at campsites is often found only after the campers have left. CleanCheck is a campsite checkout for Tal Moreeb, Liwa. Campers check in at their site marker, pay a refundable deposit, and get it back when the site is checked clean before they leave.
 
+## What works
 
-Show **Waiting for review** once submitted. If the connection fails, show **Photos unsent — retry**. Keep the site open until a reviewer approves it.
+1. Check in at site marker TM-A-014 with a pretend AED 100 deposit.
+2. Choose a sample scene of the campsite, clean or littered.
+3. Get a score out of 100 and a list of what to pick up.
+4. Scan again after cleaning. A score of 85 or more returns the deposit.
+5. The dashboard on the same page updates that campsite.
 
+The page works in English and Arabic.
 
-## Management view · Example review queue
-| Site | Evidence | Decision |
-| --- | --- | --- |
-| TM-07 | Bottle beside tent footprint in view 2 | Request cleanup: “Please collect the bottle at the right edge and retake view 2.” |
-| TM-08 | Both views cover the pitch and edges; no visible litter | Approve checkout |
-| TM-09 | Both photos show the same side | Request the missing angle |
+## Try it
 
+Open `index.html` in a browser, go to **Camper app** and follow the dark green box above the phone. `console.html` is a separate demo of the operations screen.
 
-## First walkthrough
-Stage a bottle at one edge of a mock pitch. Ask a camper to submit both views and a reviewer to flag the bottle. Remove it and resubmit. Check that the reviewer sees the new photo and closes the same site record. Record review time and whether the camper understood the request.
+## What we changed after testing
 
+Across our two projects we tested with six people we met on the street, none of them on our team. The ones who tried CleanCheck liked it, but wanted a bit more instruction. We added:
 
+- a guide above the phone that says what to tap at each of the seven steps
+- a short explanation under every step in the list
+- an explanation of why a site passed or failed, with a link to the dashboard at the end
 
-## CleanCheck prototype plan
-At a pitch near Tal Moreeb, a camper scans its QR code and records a simulated AED 100 refundable deposit. Before departure, on-device AI will check the two photos for visible bottles, bags and wrappers, give a Clean Score out of 100 and point out what to collect. The camper can clean up and rescan. Approval releases the simulated deposit and awards reward points. A manager reviews unclear or disputed results. A live map will show cleanup crews the pitches that still need attention.
+The new version has not been tested with people yet. Notes are in `Human-testing.md`.
 
-## Trial and success measures
-Stage clean pitches, litter at the edge of a frame and bottles partly hidden in shadow. Compare the AI with a person’s inspection. Count missed litter and false flags separately, and time clean checkouts against a 30-second target.
+## What is not real yet
+
+- The QR scan, location, payments and crew dispatch are simulated.
+- Results for the sample scenes are scripted.
+- Uploading your own photo uses a general object-detection model (COCO-SSD). We have not checked how well it finds litter, and it needs an internet connection.
+- `console.html` does not share data with the main page.
+
+## Files
+
+- `index.html`: the prototype
+- `console.html`: the separate operations screen
+- `Working-core-demo.mp4`: a walkthrough made from screenshots of the prototype, not a recording of testers
+- `Automated-test-results.txt`: browser checks
+- `Human-testing.md`: tester feedback and what we changed
