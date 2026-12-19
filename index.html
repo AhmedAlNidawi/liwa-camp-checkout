@@ -7,7 +7,7 @@
 <meta name="description" content="CleanCheck: a campsite checkout for Tal Moreeb, Liwa. Two litter AI models mark what they can find, the camper ticks a checklist, and a ranger approves the photo before the deposit goes back. Student prototype, English and Arabic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a premium civic product launch, warm and confident
    IDEA the campsite marker post with its QR tag, the ranger's checkout ticket
@@ -33,11 +33,21 @@ p{margin:0 0 1em}
 .btn.sec{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.sec:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.demo{font-size:13px;color:var(--mute)}
+.demo{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+label.btn:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+/* Arabic letters join up, so they need their own font, no squeezed spacing, bigger text and taller lines */
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;font-size:18px;line-height:1.8}
+[dir=rtl] :is(h1,h2,h3){letter-spacing:0;line-height:1.45}
+[dir=rtl] :is(.lede){font-size:20px}
+[dir=rtl] :is(.demo,.mstat,.mcard dl,.tl small,.guide small,.det,.dl,.crew,.feed,.ph p,.kpi span,.stats span,.box p){font-size:16px}
+[dir=rtl] :is(.ph .btn,.chip,.links a,.lang,table){font-size:16px}
+[dir=rtl] :is(.step p,.gap span,.card p,.tier span){font-size:17px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body><div style="padding:12px max(5vw,16px);background:#183c38;color:white;font-size:14px" data-t="ban">Falcon Labs student prototype. Sites, location, payments, QR scans and crews are simulated. The sample scenes are scripted. Your own photos are checked by two real litter AI models. They still miss things, so a ranger approves every refund.</div>
+<body><div style="padding:12px max(5vw,16px);background:#183c38;color:white;font-size:14px" data-t="ban">Falcon Labs prototype. Campsites, payments, QR codes and crews are only for show. The AI that checks your photo is real, but it can make mistakes, so a ranger looks at every photo.</div>
 
 <style>
 .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -48,7 +58,9 @@ p{margin:0 0 1em}
 .links a:hover{background:var(--sandd)}
 .links a.act{background:var(--teal2);color:#fff}
 .lang{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:600;cursor:pointer}
-@media(max-width:900px){.links{display:none}.lang{margin-inline-start:auto}}
+.navup{min-height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:900px){.links{display:none}.navup{margin-inline-start:auto}}
+@media(max-width:420px){.logo span{display:none}}
 </style>
 <nav class="nav">
   <a class="logo" href="#top" aria-label="CleanCheck home">
@@ -58,11 +70,11 @@ p{margin:0 0 1em}
   <div class="links">
     <a href="#how" data-t="nHow">How it works</a>
     <a href="#app" data-t="nApp">Camper app</a>
-    <a href="#lab" data-t="nLab">AI scan</a>
     <a href="#dash" data-t="nDash">Dashboard</a>
     <a href="#rewards" data-t="nRew">Rewards</a>
     <a href="#impact" data-t="nImp">Impact</a>
   </div>
+  <label class="btn pri navup" for="file"><span data-t="navUp">Check a photo</span></label>
   <button class="lang" id="langBtn" type="button" aria-label="Switch language">عربي</button>
 </nav>
 
@@ -77,6 +89,8 @@ p{margin:0 0 1em}
 .hero .lede{color:#4a3a24;max-width:46ch}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 0}
 .hero .btn.sec{color:#1f1a12}
+[dir=rtl] .hero svg.scene{transform:scaleX(-1)}[dir=rtl] .hero svg.scene text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+.big-up{min-height:58px;padding:0 28px;font-size:19px;font-weight:600}
 .stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:color-mix(in srgb,#fff 25%,transparent);border-radius:18px;overflow:hidden;max-width:760px;margin:clamp(24px,4vw,40px) 0 0}
 .stats div{background:rgba(255,250,240,.86);padding:14px 18px}
 .stats b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:700;color:#0d4744;white-space:nowrap}
@@ -129,20 +143,94 @@ p{margin:0 0 1em}
   </svg>
   <div class="copy">
     <a class="live" href="#dash"><i></i><span id="liveTxt"></span></a>
-    <h1 data-t="hTitle">Every campsite checked before campers leave.</h1>
-    <p class="lede" data-t="hLede">CleanCheck turns leaving into a quick photo check. Campers photograph the ground, AI marks the litter it can find, and a ranger approves the photo before the deposit goes back.</p>
+    <h1 data-t="hTitle">Leave your campsite clean, get your deposit back.</h1>
+    <p class="lede" data-t="hLede">Photograph the ground before you leave. AI finds the litter and counts it, then a ranger checks the photo and returns your deposit.</p>
     <div class="ctas">
-      <a class="btn pri" href="#app" data-t="hCta1">Try the camper app</a>
-      <a class="btn sec" href="#dash" data-t="hCta2">Open the dashboard</a>
+      <label class="btn pri big-up" for="file"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="hUp">Check a photo now</span></label>
+      <a class="btn sec" href="#app" data-t="hCta1">Try the full app</a>
+      <a class="btn sec" href="#dash" data-t="hCta2">Ranger dashboard</a>
     </div>
     <div class="stats">
-      <div><b>2</b><span data-t="s1">litter AI models per photo</span></div>
-      <div><b>0–100</b><span data-t="s2">Clean Score per site</span></div>
+      <div><b>3</b><span data-t="s1">AI models check each photo</span></div>
+      <div><b dir="ltr" style="text-align:inherit">0–100</b><span data-t="s2">Clean Score per site</span></div>
       <div><b>AED 100</b><span data-t="s3">refundable eco-deposit</span></div>
       <div><b data-t="s4v">Only red</b><span data-t="s4">sites need a crew</span></div>
     </div>
   </div>
 </header>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:26px;align-items:start}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:#2a2118;aspect-ratio:4/3}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.drop{position:absolute;inset:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;color:#fff;border:3px dashed #ffb78f;border-radius:16px;cursor:pointer;background:rgba(229,98,42,.18);transition:background .2s}
+.drop:hover,.drop:focus-within{background:rgba(229,98,42,.38)}.drop[hidden],.stage[hidden]{display:none}
+.drop svg{color:#ffb78f;animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{transform:translateY(-7px)}}
+.drop b{font-size:clamp(19px,2.4vw,26px);line-height:1.3}.drop span{font-size:15px;color:#f2e8d5}
+/* result picture: the items stay lit and everything else goes dark */
+.tally{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font-size:17px;font-weight:600}
+.tally b{font-size:44px;line-height:1;color:#e5622a;font-weight:700;min-width:1ch}
+.tally.ok b{color:#2e9a5f}[dir=rtl] .tally{flex-direction:row-reverse;justify-content:flex-end}
+.shotx{position:relative;border-radius:20px;overflow:hidden;background:#2a2118;aspect-ratio:4/3;cursor:crosshair;direction:ltr;touch-action:manipulation}
+.shotx canvas,.shotx svg{position:absolute;inset:0;width:100%;height:100%}.shotx svg{pointer-events:none;animation:dim .9s both}
+@keyframes dim{from{opacity:0}}
+.mk{position:absolute;transform:translate(-50%,-50%);min-width:26px;min-height:26px;pointer-events:none;animation:mkin .5s var(--d,0s) both cubic-bezier(.3,1.7,.5,1)}
+@keyframes mkin{from{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
+.mk::before{content:"";position:absolute;inset:0;border:3px solid #ffb347;border-radius:10px;box-shadow:0 0 0 1.5px rgba(0,0,0,.45),0 0 20px rgba(255,140,50,.8)}
+.mk.me::before{border-color:#7fe0a8;border-style:dashed}.mk.hot::before{border-color:#fff;box-shadow:0 0 0 4px #e5622a,0 0 34px #ffb347}
+.mk b{position:absolute;top:-13px;left:-13px;min-width:27px;height:27px;padding:0 5px;border-radius:14px;background:#e5622a;color:#fff;font:700 14px/27px "Readex Pro",sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.mk.me b{background:#2e9a5f}
+.fxh{font-size:14px;color:var(--mute);margin:8px 0}
+.cards2{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.cd{position:relative;flex:none;width:112px;border-radius:14px;overflow:hidden;background:var(--card);border:1.5px solid var(--line);font-size:13px;line-height:1.3;cursor:pointer;animation:cdin .45s var(--d,0s) both}
+@keyframes cdin{from{opacity:0;transform:translateY(22px)}}
+.cd canvas{display:block;width:100%;aspect-ratio:4/3;background:#2a2118}.cd div{padding:7px 9px 9px}.cd div b{display:block}
+.cd i{position:absolute;top:6px;left:6px;min-width:24px;height:24px;border-radius:12px;background:#e5622a;color:#fff;font:700 13px/24px "Readex Pro",sans-serif;text-align:center}.cd.me i{background:#2e9a5f}
+.cd button{position:absolute;top:4px;right:4px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(20,20,20,.72);color:#fff;font-size:15px;cursor:pointer}
+.ph .tally b{font-size:34px}.ph .tally{font-size:15px;margin:0}.ph .shotx{border-radius:14px;flex:none}.ph .fxh{font-size:12.5px;margin:0}.ph .cd{width:82px;font-size:11.5px;background:#fff;border-color:#e3cfa8}.ph .cards2{flex:none;gap:7px;padding-bottom:4px}
+[dir=rtl] .ph .fxh,[dir=rtl] .ph .cd{font-size:14px}[dir=rtl] .fxh,[dir=rtl] .cd{font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:14px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal2);border-color:var(--teal2);color:#fff}
+.chip.up{border-style:dashed}
+.dial{display:flex;align-items:center;gap:18px}
+.dial svg{width:120px;height:120px;flex:none}
+.verdict{font-size:22px;font-weight:600}
+.mstat{font-size:14px;color:var(--mute);display:grid;gap:6px}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .2s}
+.det{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:14px}
+.det li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--sandd)}
+.det li.l{background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.det .c{white-space:nowrap;color:var(--mute)}
+.mcard summary{cursor:pointer;font-weight:500;min-height:32px;display:flex;align-items:center}
+.mcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:8px 0 0;font-size:14px}
+.mcard dt{color:var(--mute)}.mcard dd{margin:0}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+</style>
+<section class="band" id="lab">
+  <div class="wrap">
+    <h2 data-t="labTitle">Check a photo now</h2>
+    <p class="lede" data-t="labLede">Photograph anything left on the ground, such as a bottle, can or bag. The AI finds it and counts it.</p>
+    <div class="lab">
+      <div><div class="stage" id="stage"><canvas id="cv" width="640" height="480"></canvas><label class="drop" id="drop"><input type="file" id="file" accept="image/*" class="vh"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b data-t="dropT">Tap here to take or choose a photo</b><span data-t="dropD">It stays on your device</span></label></div><div id="spot" hidden></div>
+      </div><div class="panel">
+        <label class="btn pri" for="file" id="againL" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="labAgain">Check another photo</span></label>
+        <div><div class="demo" style="margin-bottom:8px" data-t="orS">No photo? Try a sample:</div><div class="srcs" id="srcs">
+          <button class="chip" data-s="clean" aria-pressed="false" data-t="scClean">Clean site</button>
+          <button class="chip" data-s="light" aria-pressed="false" data-t="scLight">A little mess</button>
+          <button class="chip" data-s="heavy" aria-pressed="false" data-t="scHeavy">Left a mess</button>
+        </div></div>
+        <div class="dial"><svg viewBox="0 0 120 120" id="dial"></svg><div><div class="verdict" id="verdict">—</div><div class="demo" id="vsub" data-t="vsub0">The ranger makes the final decision</div></div></div>
+        <div class="demo" id="mspeed" hidden></div>
+        <div class="mstat"><span id="mtxt" data-t="mIdle">AI: not started yet</span><div class="bar"><i id="mbar"></i></div></div>
+        <details class="mcard"><summary data-t="mcT">About the AI</summary><dl id="mcard"></dl></details>
+        <p class="demo" data-t="labNote">The first check downloads about 32 MB. The samples are drawings with scripted results.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <style>
 .prob{background:var(--teal);color:#f2e8d5}
@@ -204,7 +292,7 @@ p{margin:0 0 1em}
       </div>
       <div class="step">
         <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="20" y="20" width="160" height="84" rx="8" fill="#e8cc98"/><rect x="58" y="52" width="16" height="34" rx="4" fill="#6fb6d6" transform="rotate(-30 66 69)"/><rect x="50" y="40" width="40" height="54" fill="none" stroke="#d4412a" stroke-width="2.5"/><rect x="120" y="60" width="30" height="16" rx="5" fill="#c33"/><rect x="114" y="52" width="42" height="32" fill="none" stroke="#d4412a" stroke-width="2.5"/><rect x="20" y="66" width="160" height="3" fill="#e5622a"/></svg>
-        <span class="n" data-t="st3n">3 · Departure</span><h3 data-t="st3">AI and camper check the ground</h3><p data-t="st3d">Two AI models mark the litter they can find. The camper ticks a short list for anything they missed.</p>
+        <span class="n" data-t="st3n">3 · Departure</span><h3 data-t="st3">AI and camper check the ground</h3><p data-t="st3d">AI marks and counts the litter. The camper adds anything it missed.</p>
       </div>
       <div class="step">
         <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="60" r="40" fill="none" stroke="#e3cfa8" stroke-width="10"/><circle cx="100" cy="60" r="40" fill="none" stroke="#2e9a5f" stroke-width="10" stroke-dasharray="240 252" transform="rotate(-90 100 60)" stroke-linecap="round"/><text x="100" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="#2e9a5f" font-family="sans-serif">✓</text></svg>
@@ -284,8 +372,11 @@ p{margin:0 0 1em}
 .tl li small{display:block;font-size:14px;line-height:1.4;color:var(--mute)}
 .why{margin:0 0 4px;font-size:15px}
 .pshot{width:100%;height:104px;object-fit:cover;border-radius:14px;display:block;background:#2a2118}
-.ticks{display:grid;gap:6px;border:0;margin:0;padding:0}
-.ticks label{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 12px;border:1.5px solid #e3cfa8;border-radius:12px;background:#fff;font-size:14px;cursor:pointer}
+.ticks{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0}
+.ticks label{display:flex;align-items:center;gap:7px;min-height:34px;padding:0 10px;border:1.5px solid #e3cfa8;border-radius:17px;background:#fff;font-size:13px;cursor:pointer}
+[dir=rtl] .ticks label{font-size:15px}
+.upb{min-height:96px!important;border-radius:20px!important;flex-direction:column;font-size:18px!important;font-weight:600}
+.or3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .ticks input{width:18px;height:18px;margin:0;accent-color:#e5622a;flex:none}
 .ph .ai{padding:8px 12px;border-radius:12px;background:#f3e2bf;color:#1f1a12}
 .ph .ai.no{background:#e3ecea}
@@ -296,62 +387,12 @@ p{margin:0 0 1em}
   <div class="wrap appgrid">
     <div><div class="guide" id="guide" aria-live="polite"></div><div class="phone"><div class="screen"><div class="notch"></div><div class="sbar"><span>9:41</span><span>5G ▮▮▮</span></div><div class="ph" id="ph"></div><div class="flash" id="flash"></div></div></div></div>
     <div class="appside">
-      <h2 data-t="appTitle">The camper app, end to end</h2>
-      <p class="lede" data-t="appLede">Walk through a checkout at marker TM-A-014. Pick a messy site first, clean it up, then play the ranger who approves it.</p>
+      <h2 data-t="appTitle">Try the full app</h2>
+      <p class="lede" data-t="appLede">Imagine you are at the end of a camping trip. Check in, photograph the ground, then play the ranger.</p>
       <p class="why" data-t="appHow">New here? Follow the dark green box above the phone. It tells you what to tap at each step. It takes about a minute.</p>
       <ol class="tl" id="tl"></ol>
       <button class="btn pri" id="autoBtn" type="button" style="margin-top:16px"></button>
-      <p class="demo" style="margin-top:14px" data-t="appNote">Demo: payments, location and QR scanning are simulated. “Use my photo” runs the real AI. The sample pictures are scripted.</p>
-    </div>
-  </div>
-</section>
-
-<style>
-.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:26px;align-items:start}
-.stage{position:relative;border-radius:22px;overflow:hidden;background:#2a2118;aspect-ratio:4/3}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage .hint[hidden]{display:none}
-.stage .hint{position:absolute;inset:0;display:grid;place-items:center;color:#f2e8d5;text-align:center;padding:20px;font-size:15px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:14px}
-.srcs{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--teal2);border-color:var(--teal2);color:#fff}
-.chip.up{border-style:dashed}
-.dial{display:flex;align-items:center;gap:18px}
-.dial svg{width:120px;height:120px;flex:none}
-.verdict{font-size:22px;font-weight:600}
-.mstat{font-size:14px;color:var(--mute);display:grid;gap:6px}
-.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .2s}
-.det{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:14px}
-.det li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--sandd)}
-.det li.l{background:color-mix(in srgb,var(--bad) 14%,var(--card))}
-.det .c{white-space:nowrap;color:var(--mute)}
-.mcard summary{cursor:pointer;font-weight:500;min-height:32px;display:flex;align-items:center}
-.mcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:8px 0 0;font-size:14px}
-.mcard dt{color:var(--mute)}.mcard dd{margin:0}
-@media(max-width:860px){.lab{grid-template-columns:1fr}}
-</style>
-<section class="band" id="lab">
-  <div class="wrap">
-    <h2 data-t="labTitle">Try the AI scan yourself</h2>
-    <p class="lede" data-t="labLede">Upload a photo of litter on the ground. Two AI models check it in your browser. We trained one of them ourselves on litter on streets, grass and sand. The first time, they need a download of up to 27 MB.</p>
-    <div class="lab">
-      <div class="stage" id="stage"><canvas id="cv" width="640" height="480"></canvas><div class="hint" id="hint" data-t="labHint">Choose a sample scene or upload a photo</div></div>
-      <div class="panel">
-        <div class="srcs" id="srcs">
-          <button class="chip" data-s="clean" aria-pressed="false" data-t="scClean">Clean site</button>
-          <button class="chip" data-s="light" aria-pressed="false" data-t="scLight">A little mess</button>
-          <button class="chip" data-s="heavy" aria-pressed="false" data-t="scHeavy">Left a mess</button>
-          <label class="chip up" style="display:inline-flex;align-items:center"><input type="file" id="file" accept="image/*" hidden><span data-t="upload">Upload or take a photo</span></label>
-        </div>
-        <div class="dial"><svg viewBox="0 0 120 120" id="dial"></svg><div><div class="verdict" id="verdict">—</div><div class="demo" id="vsub" data-t="vsub0">The AI never approves a site by itself</div></div></div>
-        <ul class="det" id="det"></ul>
-        <div class="demo" id="mspeed" hidden></div>
-        <div class="mstat"><span id="mtxt" data-t="mIdle">AI models: waiting</span><div class="bar"><i id="mbar"></i></div></div>
-        <details class="mcard"><summary data-t="mcT">About the AI</summary><dl id="mcard"></dl></details>
-        <p class="demo" data-t="labNote">The sample scenes are drawings with scripted results. Uploaded photos are checked live and never leave your device.</p>
-      </div>
+      <p class="demo" style="margin-top:14px" data-t="appNote">Payments, location and QR codes are only for show. The check on your own photo is real. The samples have scripted results.</p>
     </div>
   </div>
 </section>
@@ -526,7 +567,7 @@ input[type=range]{width:100%;accent-color:var(--sun);height:30px}
 footer{background:#0a3533;color:#c9d9d3;padding:36px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
 footer b{color:#f2e8d5}
-.toast{position:fixed;inset-inline-end:16px;bottom:16px;z-index:60;background:#1f1a12;color:#f2e8d5;padding:12px 16px;border-radius:14px;font-size:14px;max-width:min(360px,calc(100vw - 32px));transform:translateY(140%);transition:transform .35s;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.toast{position:fixed;inset-inline-end:16px;bottom:16px;z-index:60;background:#1f1a12;color:#f2e8d5;padding:12px 16px;border-radius:14px;font-size:14px;max-width:min(360px,calc(100vw - 32px));transform:translateY(calc(100% + 40px));transition:transform .35s;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
 .toast.on{transform:none}
 </style>
 <footer>
@@ -541,22 +582,125 @@ footer b{color:#f2e8d5}
 <script>
 {
 const T={en:{},ar:{
-nHow:'كيف يعمل',nApp:'تطبيق المخيّم',nLab:'الفحص الذكي',nDash:'لوحة التحكم',nRew:'المكافآت',nImp:'الأثر',
-hTitle:'كل موقع تخييم يُفحص قبل مغادرة المخيّمين.',hLede:'يحوّل CleanCheck المغادرة إلى فحص سريع بالصورة. يصوّر المخيّمون الأرض، ويحدد الذكاء الاصطناعي ما يجده من مخلفات، ثم يوافق الحارس على الصورة قبل إعادة التأمين.',hCta1:'جرّب تطبيق المخيّم',hCta2:'افتح لوحة التحكم',
-s1:'نموذجا ذكاء اصطناعي لكل صورة',s2:'درجة نظافة لكل موقع',s3:'تأمين بيئي مسترد',s4v:'الأحمر فقط',s4:'يحتاج فريق تنظيف',
-pTitle:'النفايات تُكتشف بعد رحيل المخيّمين.',pLede:'حول تل مرعب تمتلئ مواقع التخييم المؤقتة خلال مهرجان ليوا الدولي. الزجاجات والأغلفة والأكياس المتروكة على الرمال تضر بالحياة البرية والطبيعة، ولا تكتشفها فرق التنظيف إلا بعد مغادرة المجموعة.',
-f1:'اليوم',f1d:'الفرق تمسح كل موقع بعد المغادرة',f2:'الفجوة',f2d:'لا دليل على حالة الموقع ومن تركه',f3:'CleanCheck',f3d:'فحص قبل أن تغادر المجموعة',
-g1:'قابل للقياس',g1d:'كل صورة تحصل على درجة نظافة من 0 إلى 100، فيمكن مقارنة المواقع.',g2:'عند المغادرة',g2d:'يتم الفحص قبل انطلاق السيارة، والمجموعة ما زالت قادرة على التنظيف.',g3:'مسؤولية واضحة',g3d:'كل درجة مرتبطة بعلامة واحدة وحجز واحد ومجموعة واحدة.',g4:'محفّز',g4d:'المجموعات التي لا تترك مخلفات تستعيد التأمين وتكسب نقاط حارس ليوا.',
-howTitle:'أربع خطوات من الوصول حتى الاسترداد',howLede:'لا أجهزة جديدة للمخيّمين: علامة QR في كل موقع والهاتف الذي يحملونه.',
-st1n:'1 · تسجيل الدخول',st1:'امسح علامة الموقع',st1d:'تربط المجموعة والحجز والتأمين المسترد بموقع واحد.',st2n:'2 · قبل',st2:'صورة عند الوصول',st2d:'خط أساس حتى لا يُلام أحد على نفايات كانت موجودة.',st3n:'3 · المغادرة',st3:'الذكاء الاصطناعي والمخيّم يفحصان الأرض',st3d:'يحدد نموذجان ما يجدانه من مخلفات، ثم يؤشر المخيّم في قائمة قصيرة على ما فاتهما.',st4n:'4 · الاسترداد',st4:'الحارس يوافق على الاسترداد',st4d:'بقيت مخلفات؟ اجمعها وأعد الفحص. لا شيء متبقٍ؟ ينظر الحارس إلى الصورة ويعيد التأمين.',
-appTitle:'تطبيق المخيّم من البداية للنهاية',appLede:'جرّب مغادرة الموقع عند العلامة TM-A-014. اختر موقعاً غير نظيف أولاً، ثم نظّفه، ثم أدِّ دور الحارس الذي يوافق عليه.',appHow:'أول مرة هنا؟ اتبع المربع الأخضر الداكن فوق الهاتف، فهو يخبرك بما تضغطه في كل خطوة. يستغرق الأمر نحو دقيقة.',appNote:'عرض تجريبي: الدفع والموقع ومسح QR محاكاة. خيار «استخدم صورتي» يشغّل الذكاء الاصطناعي الحقيقي، أما الصور الجاهزة فنتائجها مُعدّة مسبقاً.',
-labTitle:'جرّب الفحص الذكي بنفسك',labLede:'ارفع صورة لمخلفات على الأرض. يفحصها نموذجان في متصفحك، أحدهما درّبناه بأنفسنا على صور مخلفات في الشوارع وعلى العشب والرمل. يحتاجان في المرة الأولى إلى تنزيل ما يصل إلى 27 ميجابايت.',labHint:'اختر مشهداً تجريبياً أو ارفع صورة',scClean:'موقع نظيف',scLight:'بعض الفوضى',scHeavy:'فوضى كبيرة',upload:'ارفع أو التقط صورة',vsub0:'لا يوافق الذكاء الاصطناعي على أي موقع وحده',mIdle:'النموذجان: بانتظار التحميل',labNote:'المشاهد الجاهزة رسوم بنتائج مُعدّة مسبقاً. أما الصور المرفوعة فتُفحص مباشرة ولا تغادر جهازك.',
-dTitle:'الفرق تذهب فقط حيث الخريطة حمراء',dLede:'واجهة الحارس لمنطقة تخييم تل مرعب. في هذا العرض الموقع TM-A-014 فقط حيّ، وباقي المواقع بيانات تجريبية.',crewT:'توجيه فرق التنظيف',hrT:'المغادرات حسب الساعة اليوم',feedT:'النشاط المباشر',dNote:'بيانات تجريبية: 30 موقعاً ومجموعة خيالية. الخريطة تخطيطية وليست بمقياس رسم.',
-rTitle:'التخييم النظيف يُكافأ',rLede:'التأمين يجعل ترك النفايات مكلفاً، ونقاط حارس ليوا تجعل عدم ترك أثر مصدر فخر، وتُستبدل لدى شركاء المهرجان.',t1:'حبة رمل',t1d:'0 نقطة · أول مغادرة نظيفة',t2:'حارس الكثبان',t2d:'500 نقطة · خصم 10% على تذاكر المهرجان',t3:'حارس ليوا',t3d:'1,500 نقطة · أولوية حجز المواقع',lbT:'أفضل المجموعات في المهرجان',depT:'حالة التأمين',rNote:'أسماء المجموعات والنقاط وعروض الشركاء أمثلة خيالية.',
-iTitle:'جولات أقل، وصحراء أنقى',iLede:'عدّل الافتراضات لترى كم من وقت الفرق يوفره CleanCheck خلال المهرجان.',c1:'المواقع المشغولة في الليلة',c2:'المواقع التي تفشل في الفحص',c3:'دقائق تنظيف الموقع الواحد',c4:'ليالي المهرجان',c5:'تكلفة الفريق في الساعة (درهم)',mcT:'عن الذكاء الاصطناعي',trT:'مصمم ليكون موثوقاً',tr1:'فحص الموقع',tr1d:'مخطط له: يجب التقاط الصورة على بعد 30 م من العلامة. هذا العرض يحاكي ذلك فقط.',tr2:'صورتان قبل وبعد',tr2d:'يرى الحارس صورة الوصول بجانب صورة المغادرة، فلا يُلام أحد على مخلفات قديمة.',tr3:'زيارات عشوائية',tr3d:'مخطط له: يزور الحراس 5% من المواقع الموافق عليها، والغش يُفقد التأمين.',tr4:'بدون حجز',tr4d:'يمكن للمخيّمين دون حجز التسجيل عند العلامة أيضاً.',bzT:'من يدفع ولماذا الآن',bz1:'من يدفع',bz1d:'مشغلو مناطق التخييم يرخّصون CleanCheck لكل علامة في الموسم، بسعر أقل من وقت الفرق الذي يوفره.',bz2:'من يستفيد',bz2d:'فرق البيئة تحصل على صور وبيانات النقاط الساخنة، ويعرف المخيّمون ما يجب جمعه قبل المغادرة، ويصل الشركاء إلى زوار مهتمين بالبيئة.',bz3:'لماذا الآن',bz3d:'أصبحت الهواتف قادرة على تشغيل الذكاء الاصطناعي في المتصفح، فلا حاجة لأجهزة جديدة. يحتاج إلى الإنترنت للتحميل، ثم يعمل فحص الصورة على الهاتف.',cNote:'نموذج توضيحي وليس نتائج مقاسة. بدون CleanCheck يُمسح كل موقع. ومعه تزور الفرق المواقع الفاشلة و5% عشوائياً، ويقضي الحارس دقيقة واحدة لكل صورة.',savedL:'ساعة عمل موفّرة خلال المهرجان',
-r1w:'المرحلة 1 · تجربة مهرجان ليوا',r1t:'100 علامة في المنطقة A',r1d:'أعمدة QR مطبوعة وتطبيق ويب وتأمين عبر الحجز الحالي. قياس نسبة الفشل ووقت الفرق.',r2w:'المرحلة 2 · موسم الظفرة',r2t:'جميع مناطق التخييم في تل مرعب',r2d:'إعادة تدريب الذكاء الاصطناعي على صور الصحراء المحلية، مع مزيد من أعقاب السجائر والقصدير والفحم وبقايا الطعام.',r3w:'المرحلة 3 · التوسع',r3t:'مسح بالطائرات المسيّرة وصحارى أخرى',r3d:'صور جوية للمناطق غير المحجوزة وخرائط للنقاط الساخنة لتخطيط الحاويات والدوريات.',
-ban:'نموذج طلابي من فريق Falcon Labs. المواقع والموقع الجغرافي والدفع ومسح QR وفرق التنظيف محاكاة. المشاهد الجاهزة نتائجها مُعدّة مسبقاً. أما صورك فيفحصها نموذجان حقيقيان لرصد المخلفات، وقد يفوتهما بعضها، لذلك يوافق الحارس على كل استرداد.',fOld:'شاشة عمليات سابقة (فكرة أولية)',
-foot1:'هاكاثون تطوير 2026، المسار 1: البيئة',foot2:'عرض مفهوم. جميع البيانات المعروضة تجريبية.'
+"ban": "نموذج أولي من فريق Falcon Labs. مواقع التخييم والدفع ورمز QR وفرق التنظيف للعرض فقط. الذكاء الاصطناعي الذي يفحص صورك حقيقي، لكنه قد يخطئ، لذلك يراجع المشرف كل صورة.",
+"fOld": "نسخة قديمة من لوحة المتابعة",
+"foot1": "هاكاثون تطوير 2026 · مسار البيئة",
+"foot2": "نموذج للعرض. البيانات المعروضة ليست حقيقية.",
+"nHow": "كيف يعمل؟",
+"nApp": "التطبيق",
+"nLab": "افحص صورة",
+"nDash": "لوحة المشرف",
+"nRew": "المكافآت",
+"nImp": "الفائدة",
+"navUp": "افحص صورة",
+"hTitle": "اترك مكان التخييم نظيفاً، واسترد مبلغك.",
+"hLede": "قبل أن تغادر، صوّر الأرض. يبحث الذكاء الاصطناعي عن المخلفات ويعدّها، ثم يراجع المشرف الصورة ويعيد لك مبلغ التأمين.",
+"hUp": "افحص صورة الآن",
+"hCta1": "جرّب التطبيق كاملاً",
+"hCta2": "لوحة المشرف",
+"s1": "نماذج ذكاء اصطناعي تفحص كل صورة",
+"s2": "درجة نظافة لكل موقع",
+"s3": "مبلغ تأمين يعود إليك",
+"s4v": "الأحمر فقط",
+"s4": "يحتاج إلى فريق تنظيف",
+"pTitle": "تظهر المخلفات بعد أن يغادر الجميع.",
+"pLede": "يمتلئ محيط تل مرعب بالمخيمات خلال مهرجان ليوا الدولي. ما يُترك على الرمال من زجاجات وأكياس يضر بالحيوانات والطبيعة، ولا تجده فرق التنظيف إلا بعد مغادرة أصحابه.",
+"f1": "اليوم",
+"f1d": "تفتّش الفرق كل المواقع بعد المغادرة",
+"f2": "المشكلة",
+"f2d": "لا أحد يعرف من ترك المخلفات",
+"f3": "CleanCheck",
+"f3d": "الفحص يتم قبل المغادرة",
+"g1": "نتيجة واضحة",
+"g1d": "لكل صورة درجة نظافة من 0 إلى 100.",
+"g2": "في الوقت المناسب",
+"g2d": "يتم الفحص والمجموعة ما زالت في المكان وتستطيع التنظيف.",
+"g3": "مسؤولية محددة",
+"g3d": "كل نتيجة تخص موقعاً واحداً ومجموعة واحدة.",
+"g4": "مكافأة",
+"g4d": "من يترك مكانه نظيفاً يسترد مبلغه ويكسب نقاطاً.",
+"howTitle": "أربع خطوات فقط",
+"howLede": "لا تحتاج إلى أي جهاز جديد. يكفي هاتفك ورمز QR في موقع التخييم.",
+"st1n": "1 · الوصول",
+"st1": "امسح رمز QR",
+"st1d": "يربط مجموعتك ومبلغ التأمين بموقع التخييم.",
+"st2n": "2 · قبل التخييم",
+"st2": "صوّر المكان",
+"st2d": "حتى لا تتحمل مسؤولية مخلفات تركها غيرك.",
+"st3n": "3 · قبل المغادرة",
+"st3": "افحص الأرض",
+"st3d": "يحدد الذكاء الاصطناعي المخلفات، وتضيف أنت ما لم ينتبه إليه.",
+"st4n": "4 · استرداد المبلغ",
+"st4": "المشرف يراجع الصورة",
+"st4d": "إذا بقيت مخلفات، اجمعها وافحص من جديد. وإذا كان المكان نظيفاً، يعيد المشرف المبلغ.",
+"appTitle": "جرّب التطبيق كاملاً",
+"appLede": "تخيّل أنك في نهاية رحلة تخييم. سجّل وصولك، ثم صوّر الأرض، ثم جرّب دور المشرف.",
+"appHow": "اتبع المربع الأخضر فوق الهاتف، فهو يخبرك بالخطوة التالية. تحتاج إلى دقيقة تقريباً.",
+"appNote": "الدفع والمكان ورمز QR للعرض فقط. أما فحص صورتك فحقيقي. ونتائج الصور الجاهزة معدّة من قبل.",
+"labTitle": "افحص صورة الآن",
+"labLede": "صوّر أي شيء متروك على الأرض، مثل زجاجة أو علبة أو كيس. سيجده الذكاء الاصطناعي ويعدّه.",
+"dropT": "اضغط هنا لالتقاط صورة أو اختيارها",
+"dropD": "تبقى الصورة على جهازك",
+"orS": "ليس لديك صورة؟ جرّب مثالاً:",
+"labAgain": "افحص صورة أخرى",
+"scClean": "مكان نظيف",
+"scLight": "مخلفات قليلة",
+"scHeavy": "مخلفات كثيرة",
+"vsub0": "القرار الأخير للمشرف",
+"mIdle": "الذكاء الاصطناعي: لم يبدأ بعد",
+"mcT": "عن الذكاء الاصطناعي",
+"labNote": "أول فحص يحتاج إلى تنزيل 32 ميجابايت تقريباً. الأمثلة الجاهزة رسومات ونتائجها معدّة من قبل.",
+"dTitle": "ترسل الفرق إلى النقاط الحمراء فقط",
+"dLede": "هذا ما يراه المشرف. الموقع TM-A-014 يتغير مع ما تفعله في الهاتف، وباقي المواقع أمثلة.",
+"crewT": "إرسال فرق التنظيف",
+"hrT": "المغادرون اليوم حسب الساعة",
+"feedT": "آخر الأحداث",
+"dNote": "30 موقعاً ومجموعة من الخيال. الخريطة تقريبية.",
+"rTitle": "النظافة لها مكافأة",
+"rLede": "تكسب نقاطاً كلما تركت مكانك نظيفاً، وتستبدلها بعروض من شركاء المهرجان.",
+"t1": "حبة رمل",
+"t1d": "البداية · أول مغادرة نظيفة",
+"t2": "صديق الكثبان",
+"t2d": "500 نقطة · خصم 10% على التذاكر",
+"t3": "حارس ليوا",
+"t3d": "1,500 نقطة · أولوية في الحجز",
+"lbT": "أفضل المجموعات",
+"depT": "مبالغ التأمين",
+"rNote": "الأسماء والنقاط والعروض أمثلة من الخيال.",
+"iTitle": "وقت أقل في التنظيف، وصحراء أنظف",
+"iLede": "غيّر الأرقام لترى كم ساعة عمل يمكن توفيرها خلال المهرجان.",
+"c1": "المواقع المستخدمة كل ليلة",
+"c2": "نسبة المواقع التي فيها مخلفات",
+"c3": "دقائق تنظيف الموقع الواحد",
+"c5": "تكلفة ساعة العمل بالدرهم",
+"c4": "عدد ليالي المهرجان",
+"cNote": "هذه حسابات تقديرية وليست نتائج حقيقية. بدون CleanCheck تزور الفرق كل المواقع. ومعه تزور المواقع التي فيها مخلفات و5% من الباقي، ويراجع المشرف كل صورة في دقيقة.",
+"savedL": "ساعة عمل يمكن توفيرها خلال المهرجان",
+"trT": "كيف نضمن نتيجة عادلة؟",
+"tr1": "التأكد من المكان",
+"tr1d": "في الخطة: تُلتقط الصورة على بعد 30 متراً من رمز QR أو أقل. هذا غير مفعّل الآن.",
+"tr2": "صورة قبل وصورة بعد",
+"tr2d": "يقارن المشرف بين صورة الوصول وصورة المغادرة، فلا يُحاسب أحد على مخلفات غيره.",
+"tr3": "زيارات مفاجئة",
+"tr3d": "في الخطة: يزور المشرفون 5% من المواقع المقبولة. ومن يغش يخسر المبلغ.",
+"tr4": "بدون حجز مسبق",
+"tr4d": "يمكن لأي زائر التسجيل عند رمز QR مباشرة.",
+"bzT": "من يدفع؟ ولماذا الآن؟",
+"bz1": "من يدفع؟",
+"bz1d": "الجهة التي تدير منطقة التخييم تدفع اشتراكاً عن كل موقع في الموسم، أقل من تكلفة العمل التي توفرها.",
+"bz2": "من يستفيد؟",
+"bz2d": "تعرف فرق البيئة أين تتجمع المخلفات، ويعرف الزوار ما يجب جمعه قبل المغادرة.",
+"bz3": "لماذا الآن؟",
+"bz3d": "أصبحت الهواتف قادرة على فحص الصور بنفسها. تحتاج الصفحة إلى الإنترنت عند فتحها فقط.",
+"r1w": "المرحلة 1 · تجربة في مهرجان ليوا",
+"r1t": "100 موقع تخييم",
+"r1d": "رموز QR مطبوعة وموقع إلكتروني. نقيس نسبة المخلفات ووقت التنظيف.",
+"r2w": "المرحلة 2 · موسم الظفرة",
+"r2t": "كل مناطق التخييم حول تل مرعب",
+"r2d": "ندرّب الذكاء الاصطناعي على صور من صحراء ليوا.",
+"r3w": "المرحلة 3 · التوسع",
+"r3t": "صحارى أخرى وطائرات مسيّرة",
+"r3d": "صور من الجو تساعد على اختيار أماكن الحاويات والدوريات."
 }};
 const D={en:{
 clean:'Approved clean',flag:'Flagged',pend:'Pending',review:'Waiting for ranger',empty:'Empty',all:'All sites',
@@ -565,86 +709,43 @@ site:'Site',group:'Group',people:'People',out:'Check-out',score:'Score',deposit:
 pickSite:'Select a site on the map',dispatch:'Dispatch',enroute:'Crew en route',cleared:'Cleared',noFlag:'No flagged sites. Crews can rest.',
 refunded:'Refunded',held:'Held',onsite:'On site',pts:'Points',rank:'#',
 pass:'No litter found',fail:'Needs cleanup',analysing:'Analysing…',found:'found',nothing:'No litter detected',
-mLoad:'AI models: downloading',mReady:'AI models ready · run on this device',mErr:'The AI could not load. Check your internet and try again. The sample scenes still work.',mRun:'AI models: checking the photo…',
+mLoad:'Downloading the AI',mReady:'AI ready',mErr:'The AI could not load. Check your internet and try again. The sample scenes still work.',mRun:'Checking the photo…',
 plastic:'Plastic bottle',can:'Drinks can',bag:'Plastic bag',cup:'Cup',wrap:'Food wrapper',food:'Food waste',bottle:'Bottle',glass:'Broken glass',foil:'Foil',paper:'Paper or card',cont:'Food container',cig:'Cigarette end',bit:'Piece of plastic',film:'Plastic bag or wrapper',cap:'Cap or lid',other:'Other litter',
 tk:{can:'Cans or bottles',bag:'Plastic bags',wrap:'Wrappers or foil',cig:'Cigarette ends',food:'Food or charcoal'},
 manual:'Sweep every site',withcc:'With CleanCheck',hrs:'h',
 gs:'Step {n} of 8',gDash:'See it on the dashboard',
-tlh:['Links your group to one campsite.','AED 100 is held and returned if you leave the site clean.','Shows how the site looked before you arrived.','Keep a bag for your rubbish.','Show the whole site before you drive off.','Two AI models mark the litter they can find.','You tick anything the AI missed.','A ranger looks at the photo, then your deposit comes back.'],
-g:[['Tap the orange button to scan your site marker.','You have just arrived at your campsite.'],
+tlh:['Links your group to one campsite.','AED 100 is held and returned if you leave the site clean.','Shows how the site looked before you arrived.','Keep a bag for your rubbish.','Show the whole site before you drive off.','AI finds the litter and counts it.','Add anything the AI missed.','A ranger checks the photo, then your deposit comes back.'],
+g:[['You have arrived at your campsite. Tap the orange button.','Only want to test the AI? Tap “Skip to the photo”.'],
 ['Check your group details, then tap the orange button.','The AED 100 deposit is pretend. You get it back if you leave the site clean.'],
 ['Tap the orange button to photograph the site before you set up.','This proves what the site looked like when you arrived.'],
 ['Your stay is over. Tap \u201cReady to leave\u201d.','In real life you would do this when packing up.'],
-['Tap \u201cLeft a mess\u201d first, to see what happens when litter is found.','These are sample pictures. Afterwards you can clean up and scan again.'],
-['Wait a few seconds. Nothing to tap.','The AI is looking for litter.'],
+['Tap the orange button and photograph something on the ground.','No photo? Pick one of the samples below it.'],
+['Wait a few seconds. Nothing to tap.','The AI is finding the litter and counting it.'],
 ['',''],['','']],
-gTick:['Read what the AI marked, then tap the orange button.','If you can see other litter, tick it too.'],
-gTick0:['The AI found nothing. Check the list yourself, then tap the orange button.','The AI can miss things, so you have to confirm.'],
+gTick:['Check what the AI found, then tap the orange button.','Did it miss something? Tap that spot on the photo to add it.'],
+gTick0:['The AI found nothing. Do you agree?','If you can see litter, tap it on the photo.'],
 gWait:['Now play the ranger. Tap the orange button.','You will see both photos and can approve the site.'],
 gCrew:['The ranger saw litter, so the deposit is still held.','Pick it up and scan again.'],
-gAgain:['Now tap \u201cClean site\u201d, as if you picked everything up.','Scanning again is free.'],
+gAgain:['Scan again: take a new photo, or tap “Clean site”.','You can scan as many times as you like.'],
 gFail:['Some litter is left. Read the list, then tap the orange button.','The list shows what to pick up. Your deposit is safe.'],
 gPass:['Finished. The ranger approved the site and the deposit is back.','The dashboard now shows this site in green.'],
-tl:['Scan marker','Check in & deposit','Before photo','Enjoy your stay','After photo','AI check','Your checklist','Ranger and refund'],
+tl:['Scan marker','Check in & deposit','Before photo','Enjoy your stay','Leaving photo','AI check','Your check','Ranger and refund'],
 p0t:'Scan your site marker',p0d:'Point your camera at the QR post at your campsite.',p0b:'Scan TM-A-014',
 p1t:'Check in',p1g:'Group name',p1p:'People',p1n:'Nights',p1dep:'Refundable eco-deposit',p1b:'Pay deposit & check in',
 p2t:'Photo the site on arrival',p2d:'This baseline protects you from waste left by the last group.',p2b:'Take before photo',
 p3t:'You\'re checked in',p3d:'Enjoy Tal Moreeb. Keep a bag for rubbish: the site is checked when you leave.',p3b:'Ready to leave',p3s:'Deposit held',
-p4t:'Departure check',p4d:'Photograph the whole site. Choose what it looks like:',p4u:'Use my photo',p4again:'Rescan after cleaning:',
-p5t:'Checking the ground…',hudScan:'Scanning',hudDone:'Scan complete',hudFound:'Items',p5s:['Simulated location · 18 m from TM-A-014','First AI model','Second AI model','Ready for your checklist'],live:'Demo dashboard',liveV:'sites approved clean',
-pct:'Quick checklist',pcAI:'The AI marked {n}:',pcNo:'The AI found no litter. It can miss things.',pcQ:'Can you still see any of these?',pcGo:'Show me what to pick up',pcClear:'Nothing left, send to ranger',pcDis:'That is not litter, ask a ranger',
+p4t:'Leaving photo',p4d:'Photograph the ground around you.',p4u:'Take or choose a photo',p4again:'Cleaned up? Photograph it again.',
+p5t:'Checking the ground…',hudScan:'Scanning',hudDone:'Scan complete',hudFound:'Items',p5s:['Location: only for show','Looking for litter','Counting every item','Ready for you to check'],live:'Demo dashboard',liveV:'sites approved clean',
+pct:'Check the result',tally:'items found',fxh:'Tap the photo to add something it missed. Tap ✕ to remove a mistake.',saveP:'Save this picture',rm:'Remove item',p0skip:'Skip to the photo',p4or:'Or try a sample:',added:'Added by you',pcAI:'The AI marked {n}:',pcNo:'The AI found no litter. It can miss things.',pcQ:'Any of these too?',pcGo:'Show me what to pick up',pcClear:'Nothing left, send to ranger',pcDis:'That is not litter, ask a ranger',
 pwT:'Sent to the ranger',pwD:'A ranger looks at your photo before the deposit goes back.',pwB:'Play the ranger',pcT:'The ranger saw litter',
 rvClear:'The AI found nothing and the camper says the site is clear.',rvDis:'The AI marked something, but the camper says it is not litter.',rvB:'Arrival (sample)',rvA:'Departure',rvOk:'Approve and return deposit',rvNo:'I can see litter',rvBack:'Back to the phone',
 p6pass:'Approved by the ranger',p6ref:'AED 100 deposit returned (simulated)',p6pts:'+120 Liwa Guardian points',p6badge:'Dune Keeper unlocked',
 p6fail:'A few things are left',p6fix:'Pick these up and rescan. Your deposit is still held.',p6b:'I\'ve cleaned up, rescan',p6r:'Restart demo',
 loc:'Location',locV:'Simulated location · 18 m',walk:'Booked or walk-in: no booking needed to register at the marker.',auto:'Play auto-demo',autoStop:'Stop auto-demo',ms:'Checked in {n} s on this device',aedL:'AED saved in crew costs',
-mc:[['Models','Two detectors. We trained the first on about 4,800 pictures of litter on streets, grass and sand, plus 300 clean desert photos. The second is a ready-made beach litter model.'],['Download','Up to 27 MB the first time'],['Runs','In your browser. It needs internet to load, then checks photos on your device.'],['Privacy','Your photo stays on your device'],['Our test','It found litter in 97% of 200 beach photos and 79% of 86 street and grass photos. It marked something by mistake in 7% of 200 clean desert photos.'],['Known gaps','Small things like cigarette ends. Not tested on Liwa sand yet.'],['Credits','Litter_Lens by kanakesh2006, beach model and photos by MDrakib-uddin, TACO photos']],
+mc:[['Models','Three, working together. We trained the first on about 4,800 pictures of litter on streets, grass and sand, plus 300 clean desert photos. The second is ready-made for beach litter. The third is ready-made for bottles and cups.'],['Download','About 32 MB the first time'],['Privacy','Your photo stays on your device'],['Our test','Found litter in 97% of 200 beach photos and 79% of 86 street and grass photos. Marked something by mistake in 7% of 200 clean desert photos'],['Still gets wrong','Tiny things like cigarette ends, and counting big piles. Not tested on Liwa sand yet.'],['Credits','Litter_Lens by kanakesh2006, beach model and photos by MDrakib-uddin, Ultralytics YOLO, TACO photos']],
 toastPass:'TM-A-014 approved. Deposit returned',toastWait:'TM-A-014 is waiting for a ranger',toastFail:'TM-A-014 flagged on the dashboard',
 ago:'just now',feedClean:'approved clean',feedWait:'sent to a ranger',feedFlag:'has litter left',feedCrew:'cleared by crew',feedSend:'crew dispatched to'
-},ar:{
-clean:'نظيف وموافق عليه',flag:'مُبلّغ',pend:'قيد الانتظار',review:'بانتظار الحارس',empty:'فارغ',all:'كل المواقع',
-kV:'مواقع نظيفة اليوم',kW:'صور بانتظار الحارس',kF:'بحاجة لفريق',kP:'مجموعات في الموقع',kA:'متوسط درجة النظافة',kR:'تأمينات مستردة',
-site:'الموقع',group:'المجموعة',people:'الأفراد',out:'المغادرة',score:'الدرجة',deposit:'التأمين',status:'الحالة',
-pickSite:'اختر موقعاً على الخريطة',dispatch:'إرسال',enroute:'الفريق في الطريق',cleared:'تم التنظيف',noFlag:'لا مواقع مُبلّغة. الفرق في استراحة.',
-refunded:'مُسترد',held:'محتجز',onsite:'في الموقع',pts:'النقاط',rank:'#',
-pass:'لم يُرصد شيء',fail:'يحتاج تنظيف',analysing:'جارٍ التحليل…',found:'تم رصد',nothing:'لم يُرصد أي مخلفات',
-mLoad:'النموذجان: جارٍ التحميل',mReady:'النموذجان جاهزان · يعملان على هذا الجهاز',mErr:'تعذّر تحميل الذكاء الاصطناعي. تحقق من الإنترنت وحاول مرة أخرى. المشاهد الجاهزة تعمل.',mRun:'النموذجان: جارٍ فحص الصورة…',
-plastic:'زجاجة بلاستيك',can:'علبة مشروب',bag:'كيس بلاستيك',cup:'كوب',wrap:'غلاف طعام',food:'بقايا طعام',bottle:'زجاجة',glass:'زجاج مكسور',foil:'قصدير',paper:'ورق أو كرتون',cont:'علبة طعام',cig:'عقب سيجارة',bit:'قطعة بلاستيك',film:'كيس أو غلاف بلاستيك',cap:'غطاء',other:'مخلفات أخرى',
-tk:{can:'علب أو زجاجات',bag:'أكياس بلاستيك',wrap:'أغلفة أو قصدير',cig:'أعقاب سجائر',food:'طعام أو فحم'},
-manual:'مسح كل المواقع',withcc:'مع CleanCheck',hrs:'س',
-gs:'الخطوة {n} من 8',gDash:'شاهده في لوحة التحكم',
-tlh:['تربط مجموعتك بموقع تخييم واحد.','يُحتجز 100 درهم ويعود إليك إذا تركت الموقع نظيفاً.','تبيّن حالة الموقع قبل وصولك.','احتفظ بكيس للنفايات.','أظهر الموقع كاملاً قبل المغادرة.','يحدد نموذجان ما يجدانه من مخلفات.','تؤشر على ما فات الذكاء الاصطناعي.','ينظر الحارس إلى الصورة ثم يعود إليك التأمين.'],
-g:[['اضغط الزر البرتقالي لمسح علامة موقعك.','لقد وصلت للتو إلى موقع التخييم.'],
-['راجع بيانات مجموعتك ثم اضغط الزر البرتقالي.','تأمين 100 درهم وهمي، ويعود إليك إذا تركت الموقع نظيفاً.'],
-['اضغط الزر البرتقالي لتصوير الموقع قبل أن تنصب خيمتك.','هذا يثبت حالة الموقع عند وصولك.'],
-['انتهت إقامتك. اضغط «جاهز للمغادرة».','في الواقع تفعل هذا عند جمع أغراضك.'],
-['اضغط «فوضى كبيرة» أولاً لترى ما يحدث عند رصد المخلفات.','هذه صور للتوضيح. بعدها يمكنك التنظيف وإعادة الفحص.'],
-['انتظر بضع ثوانٍ، لا حاجة لضغط أي شيء.','يبحث الذكاء الاصطناعي عن المخلفات.'],
-['',''],['','']],
-gTick:['اقرأ ما حدده الذكاء الاصطناعي ثم اضغط الزر البرتقالي.','إذا رأيت مخلفات أخرى فأشّر عليها أيضاً.'],
-gTick0:['لم يجد الذكاء الاصطناعي شيئاً. راجع القائمة بنفسك ثم اضغط الزر البرتقالي.','قد يفوته بعض المخلفات، لذلك عليك التأكيد.'],
-gWait:['أدِّ الآن دور الحارس. اضغط الزر البرتقالي.','سترى الصورتين ويمكنك الموافقة على الموقع.'],
-gCrew:['رأى الحارس مخلفات، لذلك ما زال التأمين محتجزاً.','اجمعها وأعد الفحص.'],
-gAgain:['اضغط الآن «موقع نظيف» كأنك جمعت كل شيء.','إعادة الفحص مجانية.'],
-gFail:['بقيت بعض المخلفات. اقرأ القائمة ثم اضغط الزر البرتقالي.','تعرض القائمة ما يجب جمعه. تأمينك محفوظ.'],
-gPass:['انتهيت. وافق الحارس على الموقع وعاد التأمين.','يظهر هذا الموقع الآن بالأخضر في لوحة التحكم.'],
-tl:['مسح العلامة','تسجيل ودفع التأمين','صورة قبل','استمتع بإقامتك','صورة بعد','الفحص الذكي','قائمتك','الحارس والاسترداد'],
-p0t:'امسح علامة موقعك',p0d:'وجّه الكاميرا نحو عمود QR في موقع التخييم.',p0b:'امسح TM-A-014',
-p1t:'تسجيل الدخول',p1g:'اسم المجموعة',p1p:'الأفراد',p1n:'الليالي',p1dep:'تأمين بيئي مسترد',p1b:'ادفع التأمين وسجّل',
-p2t:'صوّر الموقع عند الوصول',p2d:'هذه الصورة تحميك من نفايات تركتها المجموعة السابقة.',p2b:'التقط صورة قبل',
-p3t:'تم تسجيلك',p3d:'استمتع بتل مرعب. احتفظ بكيس للنفايات: سيُفحص الموقع عند المغادرة.',p3b:'جاهز للمغادرة',p3s:'التأمين محتجز',
-p4t:'فحص المغادرة',p4d:'صوّر الموقع كاملاً. اختر كيف يبدو:',p4u:'استخدم صورتي',p4again:'أعد الفحص بعد التنظيف:',
-p5t:'جارٍ فحص الأرض…',hudScan:'جارٍ المسح',hudDone:'اكتمل المسح',hudFound:'المخلفات',p5s:['موقع جغرافي محاكى · 18 م من TM-A-014','النموذج الأول','النموذج الثاني','جاهز لقائمتك'],live:'لوحة تجريبية',liveV:'موقعاً نظيفاً وموافقاً عليه',
-pct:'قائمة سريعة',pcAI:'حدد الذكاء الاصطناعي {n}:',pcNo:'لم يجد الذكاء الاصطناعي مخلفات، وقد يفوته بعضها.',pcQ:'هل ما زلت ترى شيئاً من هذه؟',pcGo:'أرني ما يجب جمعه',pcClear:'لا شيء متبقٍ، أرسل إلى الحارس',pcDis:'هذه ليست مخلفات، اسأل الحارس',
-pwT:'أُرسل إلى الحارس',pwD:'ينظر الحارس إلى صورتك قبل إعادة التأمين.',pwB:'أدِّ دور الحارس',pcT:'رأى الحارس مخلفات',
-rvClear:'لم يجد الذكاء الاصطناعي شيئاً ويقول المخيّم إن الموقع نظيف.',rvDis:'حدد الذكاء الاصطناعي شيئاً، لكن المخيّم يقول إنه ليس من المخلفات.',rvB:'الوصول (مثال)',rvA:'المغادرة',rvOk:'وافق وأعد التأمين',rvNo:'أرى مخلفات',rvBack:'العودة إلى الهاتف',
-p6pass:'وافق الحارس',p6ref:'أُعيد تأمين 100 درهم (محاكاة)',p6pts:'+120 نقطة حارس ليوا',p6badge:'تم فتح شارة حارس الكثبان',
-p6fail:'بقيت بعض الأشياء',p6fix:'اجمعها وأعد الفحص. التأمين ما زال محتجزاً.',p6b:'نظّفت، أعد الفحص',p6r:'أعد العرض',
-loc:'الموقع الجغرافي',locV:'موقع محاكى · 18 م',walk:'بحجز أو بدونه: يمكن التسجيل عند العلامة مباشرة.',auto:'تشغيل العرض التلقائي',autoStop:'إيقاف العرض التلقائي',ms:'تم الفحص في {n} ثانية على هذا الجهاز',aedL:'درهم موفّرة من تكلفة الفرق',
-mc:[['النموذجان','الأول درّبناه على نحو 4,800 صورة لمخلفات في الشوارع وعلى العشب والرمل، مع 300 صورة لصحراء نظيفة. والثاني نموذج جاهز لمخلفات الشواطئ.'],['التنزيل','حتى 27 ميجابايت في المرة الأولى'],['التشغيل','في متصفحك. يحتاج إلى الإنترنت للتحميل ثم يفحص الصور على جهازك.'],['الخصوصية','تبقى صورتك على جهازك'],['اختبارنا','وجد مخلفات في 97% من 200 صورة لشاطئ و79% من 86 صورة لشوارع وعشب. وأخطأ في 7% من 200 صورة لصحراء نظيفة.'],['نقاط الضعف','الأشياء الصغيرة مثل أعقاب السجائر. لم يُختبر بعد على رمال ليوا.'],['المصادر','Litter_Lens من kanakesh2006، ونموذج الشاطئ وصوره من MDrakib-uddin، وصور TACO']],
-toastPass:'تمت الموافقة على TM-A-014 وأُعيد التأمين',toastWait:'TM-A-014 بانتظار الحارس',toastFail:'TM-A-014 مُبلّغ في لوحة التحكم',
-ago:'الآن',feedClean:'نظيف وموافق عليه',feedWait:'أُرسل إلى الحارس',feedFlag:'فيه مخلفات',feedCrew:'نظّفه الفريق',feedSend:'أُرسل فريق إلى'
-}};
+},ar:{"clean": "نظيف", "flag": "فيه مخلفات", "pend": "لم يغادر بعد", "review": "ينتظر المشرف", "empty": "فارغ", "all": "الكل", "kV": "مواقع نظيفة اليوم", "kW": "صور تنتظر المشرف", "kF": "مواقع فيها مخلفات", "kP": "مجموعات لم تغادر", "kA": "متوسط درجة النظافة", "kR": "مبالغ أُعيدت", "site": "الموقع", "group": "المجموعة", "people": "عدد الأشخاص", "out": "وقت المغادرة", "score": "الدرجة", "deposit": "مبلغ التأمين", "status": "الحالة", "pickSite": "اختر موقعاً من الخريطة", "dispatch": "أرسل فريقاً", "enroute": "الفريق في الطريق", "cleared": "تم التنظيف", "noFlag": "لا توجد مواقع تحتاج إلى تنظيف.", "refunded": "أُعيد", "held": "محجوز", "onsite": "لم يغادر بعد", "pts": "النقاط", "rank": "#", "pass": "لم نجد مخلفات", "fail": "يحتاج إلى تنظيف", "analysing": "جارٍ الفحص…", "found": "وجدنا", "nothing": "لم نجد مخلفات", "mLoad": "جارٍ تنزيل الذكاء الاصطناعي", "mReady": "الذكاء الاصطناعي جاهز", "mErr": "تعذّر التنزيل. تأكد من الإنترنت وحاول مرة أخرى. الأمثلة الجاهزة ما زالت تعمل.", "mRun": "جارٍ فحص الصورة…", "plastic": "زجاجة بلاستيك", "can": "علبة معدنية", "bag": "كيس بلاستيك", "cup": "كوب", "wrap": "غلاف طعام", "food": "بقايا طعام", "bottle": "زجاجة", "glass": "زجاج مكسور", "foil": "ورق قصدير", "paper": "ورق أو كرتون", "cont": "علبة طعام", "cig": "عقب سيجارة", "bit": "قطعة بلاستيك", "film": "كيس أو غلاف", "cap": "غطاء", "other": "مخلفات أخرى", "added": "أضفتها أنت", "tk": {"can": "علب أو زجاجات", "bag": "أكياس", "wrap": "أغلفة طعام", "cig": "أعقاب سجائر", "food": "طعام أو فحم"}, "manual": "زيارة كل المواقع", "withcc": "مع CleanCheck", "hrs": "ساعة", "gs": "الخطوة {n} من 8", "gDash": "شاهد النتيجة في لوحة المشرف", "tlh": ["لربط مجموعتك بموقع التخييم.", "نحجز 100 درهم، وتعود إليك إذا تركت المكان نظيفاً.", "لنعرف كيف كان المكان قبل وصولك.", "احتفظ بكيس للمخلفات.", "صوّر المكان كله قبل أن تغادر.", "يبحث الذكاء الاصطناعي عن المخلفات ويعدّها.", "أضف ما لم ينتبه إليه الذكاء الاصطناعي.", "يراجع المشرف الصورة ثم يعيد لك المبلغ."], "g": [["وصلت إلى موقع التخييم. اضغط الزر البرتقالي.", "إذا أردت الفحص مباشرة، اضغط «انتقل إلى الصورة»."], ["تأكد من بيانات مجموعتك ثم اضغط الزر البرتقالي.", "لن تدفع شيئاً، هذا للعرض فقط."], ["اضغط الزر البرتقالي لتصوير المكان قبل التخييم.", "هذه الصورة تحميك من مخلفات غيرك."], ["انتهت رحلتك. اضغط «سأغادر الآن».", "في الواقع تفعل هذا عند جمع أغراضك."], ["اضغط الزر البرتقالي وصوّر شيئاً على الأرض.", "ليس لديك صورة؟ اختر مثالاً من الأسفل."], ["انتظر قليلاً، لا تضغط شيئاً.", "يبحث الذكاء الاصطناعي عن المخلفات ويعدّها."], ["", ""], ["", ""]], "gTick": ["راجع ما وجده الذكاء الاصطناعي ثم اضغط الزر البرتقالي.", "هل نسي شيئاً؟ اضغط مكانه في الصورة لإضافته."], "gTick0": ["لم يجد الذكاء الاصطناعي شيئاً. هل توافق؟", "إذا رأيت مخلفات، اضغط مكانها في الصورة."], "gWait": ["جرّب الآن دور المشرف. اضغط الزر البرتقالي.", "سترى الصورتين وتقرر بنفسك."], "gCrew": ["رأى المشرف مخلفات، لذلك لم يُعد المبلغ بعد.", "اجمعها وافحص من جديد."], "gAgain": ["افحص من جديد: صوّر مرة أخرى أو اختر «مكان نظيف».", "يمكنك إعادة الفحص كما تشاء."], "gFail": ["ما زالت هناك مخلفات. اجمعها ثم اضغط الزر البرتقالي.", "مبلغك محفوظ."], "gPass": ["انتهيت! وافق المشرف وعاد إليك المبلغ.", "أصبح موقعك أخضر في لوحة المشرف."], "tl": ["مسح رمز QR", "التسجيل ومبلغ التأمين", "صورة قبل التخييم", "استمتع برحلتك", "صورة قبل المغادرة", "فحص الذكاء الاصطناعي", "مراجعتك أنت", "المشرف واسترداد المبلغ"], "p0t": "امسح رمز QR", "p0d": "ستجده على العمود في موقع التخييم.", "p0b": "امسح الرمز", "p0skip": "انتقل إلى الصورة", "p1t": "تسجيل الوصول", "p1g": "اسم المجموعة", "p1p": "عدد الأشخاص", "p1n": "عدد الليالي", "p1dep": "مبلغ تأمين يعود إليك", "p1b": "سجّل وصولي", "p2t": "صوّر المكان عند وصولك", "p2d": "حتى لا تتحمل مسؤولية مخلفات تركها غيرك.", "p2b": "التقط الصورة", "p3t": "تم التسجيل", "p3d": "استمتع بتل مرعب، واحتفظ بكيس للمخلفات.", "p3b": "سأغادر الآن", "p3s": "مبلغ محجوز", "p4t": "صوّر المكان قبل المغادرة", "p4d": "صوّر الأرض من حولك.", "p4u": "التقط صورة أو اخترها", "p4or": "أو جرّب مثالاً:", "p4again": "نظّفت المكان؟ صوّره من جديد.", "p5t": "جارٍ فحص الأرض…", "hudScan": "جارٍ الفحص", "hudDone": "انتهى الفحص", "hudFound": "القطع", "p5s": ["المكان: للعرض فقط", "البحث عن المخلفات", "عدّ القطع", "جاهز لمراجعتك"], "live": "لوحة تجريبية", "liveV": "موقع نظيف", "pct": "راجع النتيجة", "pcNo": "لم يجد الذكاء الاصطناعي مخلفات، لكنه قد يخطئ.", "pcQ": "هل ترى شيئاً من هذه أيضاً؟", "pcGo": "ماذا يجب أن أجمع؟", "pcClear": "المكان نظيف، أرسل إلى المشرف", "pcDis": "هذه ليست مخلفات، اسأل المشرف", "tally": "عدد القطع", "fxh": "اضغط على الصورة لإضافة قطعة لم يجدها. اضغط ✕ لحذف الخطأ.", "saveP": "احفظ الصورة", "rm": "حذف", "pwT": "أُرسلت إلى المشرف", "pwD": "سيراجع المشرف صورتك قبل إعادة المبلغ.", "pwB": "جرّب دور المشرف", "pcT": "رأى المشرف مخلفات", "rvClear": "لم يجد الذكاء الاصطناعي شيئاً، ويقول الزائر إن المكان نظيف.", "rvDis": "وجد الذكاء الاصطناعي شيئاً، ويقول الزائر إنه ليس من المخلفات.", "rvB": "عند الوصول (مثال)", "rvA": "عند المغادرة", "rvOk": "المكان نظيف، أعد المبلغ", "rvNo": "ما زالت هناك مخلفات", "rvBack": "العودة إلى الهاتف", "p6pass": "وافق المشرف", "p6ref": "عاد إليك 100 درهم (للعرض فقط)", "p6pts": "+120 نقطة", "p6badge": "حصلت على شارة «صديق الكثبان»", "p6fail": "ما زالت هناك مخلفات", "p6fix": "اجمع هذه القطع ثم افحص من جديد.", "p6b": "نظّفت المكان، افحص من جديد", "p6r": "ابدأ من جديد", "loc": "المكان", "locV": "للعرض فقط", "walk": "يمكنك التسجيل بدون حجز مسبق.", "auto": "شاهد عرضاً سريعاً", "autoStop": "أوقف العرض", "ms": "استغرق الفحص {n} ثانية على جهازك", "aedL": "درهم يمكن توفيرها", "mc": [["النماذج", "ثلاثة نماذج تعمل معاً. الأول درّبناه بأنفسنا على نحو 4,800 صورة لمخلفات في الشوارع وعلى العشب والرمل، و300 صورة لصحراء نظيفة. الثاني جاهز لمخلفات الشواطئ. الثالث جاهز للزجاجات والأكواب."], ["التنزيل", "32 ميجابايت تقريباً في المرة الأولى"], ["الخصوصية", "لا تغادر صورتك جهازك"], ["اختبارنا", "وجد مخلفات في 97% من 200 صورة شاطئ، وفي 79% من 86 صورة لشوارع وعشب. وأخطأ في 7% من 200 صورة لصحراء نظيفة"], ["ما زال يخطئ في", "الأشياء الصغيرة مثل أعقاب السجائر، وعدّ القطع الكثيرة. ولم نجرّبه على رمال ليوا بعد."], ["المصادر", "Litter_Lens و MDrakib-uddin و Ultralytics YOLO وصور TACO"]], "toastPass": "أُعيد المبلغ إلى موقع TM-A-014", "toastFail": "ما زالت هناك مخلفات في TM-A-014", "toastWait": "TM-A-014 ينتظر المشرف", "ago": "الآن", "feedClean": "نظيف", "feedWait": "ينتظر المشرف", "feedFlag": "فيه مخلفات", "feedCrew": "نظّفه الفريق", "feedSend": "أُرسل فريق إلى"}};
 let lang='en';
 const $=s=>document.querySelector(s);
 const d=k=>D[lang][k];
@@ -669,7 +770,7 @@ const SC={
  light:[{k:'plastic',x:400,y:300,r:-0.5,c:.91},{k:'cup',x:180,y:360,r:0.3,c:.84}],
  heavy:[{k:'plastic',x:420,y:310,r:-0.5,c:.93},{k:'plastic',x:520,y:390,r:1.1,c:.88},{k:'can',x:250,y:390,r:0.2,c:.90},{k:'bag',x:120,y:300,r:0,c:.81},{k:'wrap',x:330,y:420,r:-0.2,c:.77},{k:'cup',x:560,y:270,r:0.4,c:.86}]
 };
-const W8={plastic:12,bottle:12,can:10,bag:12,film:10,cup:10,wrap:8,food:8,foil:8,paper:8,cont:10,cig:8,bit:8,cap:8,glass:16,other:8};
+const W8={plastic:12,bottle:12,can:10,bag:12,film:10,cup:10,wrap:8,food:8,foil:8,paper:8,cont:10,cig:8,bit:8,cap:8,glass:16,other:8,added:10};
 function itemBox(it){const s={plastic:[34,70],can:[52,30],bag:[70,56],cup:[30,38],wrap:[46,28]}[it.k];const a=Math.abs(Math.cos(it.r)),b=Math.abs(Math.sin(it.r));const w=s[0]*a+s[1]*b,h=s[0]*b+s[1]*a;return[it.x-w/2-6,it.y-h/2-6,w+12,h+12]}
 function drawItem(c,it){c.save();c.translate(it.x,it.y);c.rotate(it.r);
  if(it.k==='plastic'){c.fillStyle='rgba(120,190,220,.85)';rr(c,-12,-30,24,56,7);c.fill();c.fillStyle='#2b6fb3';c.fillRect(-7,-38,14,9);c.fillStyle='rgba(255,255,255,.55)';c.fillRect(-7,-24,4,40);c.fillStyle='#e8f4fa';c.fillRect(-12,-6,24,12)}
@@ -742,20 +843,42 @@ function box(c,x,placed,t){t=t==null?1:t;const e=1-Math.pow(1-t,3);const k=1+(1-
 let labRes=null;
 let dialAnim;function dial(score,anim){const s=$('#dial');if(anim&&score!=null){cancelAnimationFrame(dialAnim);const t0=performance.now();const st=n=>{const p=Math.min(1,(n-t0)/900);const e=1-Math.pow(1-p,3);dial(Math.round(100-(100-score)*e));if(p<1)dialAnim=requestAnimationFrame(st)};dialAnim=requestAnimationFrame(st);return}const r=50,C=2*Math.PI*r;const col=score==null?'var(--line)':score>=85?'var(--ok)':score>=60?'var(--wait)':'var(--bad)';
  s.innerHTML=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${score==null?0:C*score/100} ${C}" transform="rotate(-90 60 60)" style="transition:stroke-dasharray .8s"/><text x="60" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="${col}" font-family="Readex Pro,sans-serif">${score==null?'–':score}</text>`}
-function labResult(){const sp=$('#mspeed');if(sp){sp.hidden=!(labRes&&labRes.ms);if(labRes&&labRes.ms)sp.textContent=d('ms').replace('{n}',(labRes.ms/1000).toFixed(1))}$('#mcard').innerHTML=d('mc').map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');const v=$('#verdict'),l=$('#det');if(!labRes){dial(null);v.textContent='—';l.innerHTML='';return}
- if(labRes.busy){dial(null);v.textContent=d('analysing');l.innerHTML='';return}
- const sc=scoreOf(labRes.dets);dial(sc,labRes.fresh);labRes.fresh=false;v.textContent=(sc>=85?d('pass'):d('fail'));v.style.color=sc>=85?'var(--ok)':'var(--bad)';
- l.innerHTML=labRes.dets.length?labRes.dets.map(x=>`<li class="l"><span>${esc(d(x.k))}</span><span class="c">${Math.round(x.c*100)}% · −${ded(x)}</span></li>`).join(''):`<li><span>${d('pcNo')}</span></li>`}
+function labResult(){const sp=$('#mspeed');if(sp){sp.hidden=!(labRes&&labRes.ms);if(labRes&&labRes.ms)sp.textContent=d('ms').replace('{n}',(labRes.ms/1000).toFixed(1))}$('#mcard').innerHTML=d('mc').map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');const v=$('#verdict');if(!labRes){dial(null);v.textContent='—';return}
+ if(labRes.busy){dial(null);v.textContent=d('analysing');v.style.color='';return}
+ const sc=scoreOf(labRes.dets);dial(sc,labRes.fresh);labRes.fresh=false;v.textContent=(sc>=85?d('pass'):d('fail'));v.style.color=sc>=85?'var(--ok)':'var(--bad)';}
 function pressChip(s){document.querySelectorAll('#srcs .chip[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))}
-document.querySelectorAll('#srcs .chip[data-s]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.s;pressChip(k);$('#hint').hidden=true;const cv=$('#cv');labRes={busy:true,dets:[]};labResult();
- const dets=sceneDets(k);runScan(cv,()=>drawScene(cv,k),dets,()=>{labRes={dets,fresh:true};labResult()})}));
-$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;pressChip('');const img=new Image();const url=URL.createObjectURL(f);
- img.onload=async()=>{$('#hint').hidden=true;const cv=$('#cv');fitImg(cv,img);labRes={busy:true,dets:[]};labResult();
-  const dets=await detectImg(img);if(!dets){labRes=null;labResult();$('#verdict').textContent=d('mErr');return}
-  runScan(cv,()=>fitImg(cv,img),dets,()=>{labRes={dets,fresh:true,ms:lastMs};labResult()});URL.revokeObjectURL(url)};img.src=url;e.target.value=''});
+const labStart=()=>{$('#drop').hidden=true;$('#spot').hidden=true;$('#stage').hidden=false;labRes={busy:true,dets:[]};labResult()};
+const labShow=(base,dets,ms)=>runScan($('#cv'),()=>base($('#cv')),dets,()=>{labRes={dets,fresh:true,ms,base};labResult();$('#stage').hidden=true;$('#spot').hidden=false;$('#againL').hidden=false;spot($('#spot'),base,dets,labResult,true)});
+document.querySelectorAll('#srcs .chip[data-s]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.s;pressChip(k);labStart();labShow(c=>drawScene(c,k),sceneDets(k))}));
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;pressChip('');const img=new Image();$('#lab').scrollIntoView({behavior:'smooth'});
+ img.onload=async()=>{labStart();fitImg($('#cv'),img);const dets=await detectImg(img);
+  if(!dets){labRes=null;labResult();$('#drop').hidden=false;$('#verdict').textContent=d('mErr');return}labShow(c=>fitImg(c,img),dets,lastMs)};
+ img.src=URL.createObjectURL(f);e.target.value=''});
+
+/* ---------- result picture you can correct ----------
+   Items stay lit, the rest goes dark, and every item gets a number and a close-up.
+   Tap the photo to add something the AI missed, tap the cross to remove a mistake. The count follows. */
+let spotN=0;
+function picture(base,dets){const c=document.createElement('canvas');c.width=640;c.height=480;base(c);const x=c.getContext('2d'),pl=[];dets.forEach(q=>box(x,q,pl));return c}
+function spot(host,base,dets,changed,save){const id='dim'+(++spotN);let first=true;
+ host.innerHTML=`<div class="tally" aria-live="polite"><b>0</b><span>${esc(d('tally'))}</span></div><div class="shotx"><canvas width="640" height="480"></canvas><svg viewBox="0 0 640 480" preserveAspectRatio="none" aria-hidden="true"></svg><div class="mks"></div></div><p class="fxh">${esc(d('fxh'))}</p><div class="cards2"></div>${save?`<button class="chip" type="button" data-save>${esc(d('saveP'))}</button>`:''}`;
+ const pic=host.querySelector('canvas'),sv=host.querySelector('svg'),mks=host.querySelector('.mks'),cards=host.querySelector('.cards2'),num=host.querySelector('.tally b');base(pic);
+ function draw(){const n=dets.length;
+  sv.innerHTML=n?`<defs><mask id="${id}"><rect width="640" height="480" fill="#fff"/>${dets.map(q=>`<rect x="${q.b[0]-7}" y="${q.b[1]-7}" width="${q.b[2]+14}" height="${q.b[3]+14}" rx="13" fill="#000"/>`).join('')}</mask></defs><rect width="640" height="480" fill="rgba(6,18,17,.62)" mask="url(#${id})"/>`:'';
+  mks.innerHTML=dets.map((q,i)=>`<div class="mk${q.m?' me':''}" data-i="${i}" style="left:${(q.b[0]+q.b[2]/2)/6.4}%;top:${(q.b[1]+q.b[3]/2)/4.8}%;width:${q.b[2]/6.4}%;height:${q.b[3]/4.8}%;--d:${first?.35+i*.16:0}s"><b>${i+1}</b></div>`).join('');
+  cards.innerHTML=dets.map((q,i)=>`<div class="cd${q.m?' me':''}" data-i="${i}" style="--d:${first?.5+i*.16:0}s"><canvas width="160" height="120"></canvas><i>${i+1}</i><button type="button" data-x="${i}" aria-label="${esc(d('rm'))} ${i+1}">✕</button><div><b>${esc(d(q.k))}</b>${q.m?'':Math.round(q.c*100)+'%'}</div></div>`).join('');
+  cards.querySelectorAll('.cd').forEach((e,i)=>{const b=dets[i].b,k=Math.max(b[2]/4,b[3]/3)*1.35,w=Math.max(40,k*4),h=w*.75;e.querySelector('canvas').getContext('2d').drawImage(pic,b[0]+b[2]/2-w/2,b[1]+b[3]/2-h/2,w,h,0,0,160,120);
+   const hot=v=>mks.children[i]&&mks.children[i].classList.toggle('hot',v);e.onpointerenter=()=>hot(true);e.onpointerleave=()=>hot(false)});
+  host.querySelector('.tally').classList.toggle('ok',!n);
+  if(first&&n){const t0=performance.now();const st=t=>{const k=Math.max(0,Math.min(n,Math.floor((t-t0-200)/160)));num.textContent=k;if(k<n&&dets.length===n)requestAnimationFrame(st);else num.textContent=dets.length};requestAnimationFrame(st)}else num.textContent=n;
+  first=false}
+ host.querySelector('.shotx').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*640,y=(e.clientY-r.top)/r.height*480;dets.push({k:'added',c:1,m:1,b:[Math.max(2,Math.min(566,x-36)),Math.max(2,Math.min(406,y-36)),72,72]});draw();changed&&changed()};
+ cards.onclick=e=>{const b=e.target.closest('[data-x]');if(b){dets.splice(+b.dataset.x,1);draw();changed&&changed()}};
+ const sb=host.querySelector('[data-save]');if(sb)sb.onclick=()=>{const a=document.createElement('a');a.download='cleancheck.jpg';a.href=picture(base,dets).toDataURL('image/jpeg',.9);a.click()};
+ draw()}
 
 /* ---------- Phone flow ---------- */
-const P={step:0,group:'Al Sahra Explorers',people:5,nights:2,kind:null,img:null,dets:null,tries:0,ticks:[],out:null,shot:null};
+const P={step:0,group:'Al Sahra Explorers',people:5,nights:2,kind:null,img:null,dets:null,tries:0,ticks:[],out:null,shot:null,base:null};
 const fresh=()=>Object.assign(P,{step:0,tries:0,kind:null,img:null,dets:null,ticks:[],out:null,shot:null});
 /* everything that still has to be picked up: what the AI marked plus what the camper ticked */
 const leftovers=()=>[...(P.out==='crew'?[]:P.dets).map(x=>({...x,n:d(x.k)})),...P.ticks.map(k=>({k,c:1,n:d('tk')[k]}))];
@@ -765,15 +888,15 @@ function tl(){$('#tl').innerHTML=d('tl').map((n,i)=>`<li class="${i<P.step||P.ou
 function guide(){const g=P.step===7?d({fail:'gFail',review:'gWait',pass:'gPass',crew:'gCrew'}[P.out]):P.step===6?d(P.dets.length?'gTick':'gTick0'):P.step===4&&P.tries?d('gAgain'):d('g')[P.step];
  $('#guide').innerHTML=`<b>${esc(d('gs').replace('{n}',P.step+1))}</b><p>${esc(g[0])}</p><small>${esc(g[1])}</small>${P.out==='pass'?`<a href="#dash">${esc(d('gDash'))}</a>`:''}`}
 function ph(){const e=$('#ph');let h='';const top=`<div class="top"><span class="tag">TM-A-014</span><span>${esc(P.group)}</span></div>`;
- if(P.step===0)h=`<div class="top"><span class="tag">CleanCheck</span><span>Tal Moreeb</span></div><h3>${d('p0t')}</h3><p>${d('p0d')}</p><div class="vf"><div class="qr">${QR}</div><div class="corner"></div><div class="line"></div></div><div class="grow"></div><button class="btn pri" id="pb">${d('p0b')}</button>`;
+ if(P.step===0)h=`<div class="top"><span class="tag">CleanCheck</span><span>Tal Moreeb</span></div><h3>${d('p0t')}</h3><p>${d('p0d')}</p><div class="vf"><div class="qr">${QR}</div><div class="corner"></div><div class="line"></div></div><div class="grow"></div><button class="btn pri" id="pb">${d('p0b')}</button><button class="btn sec" id="psk">${d('p0skip')}</button>`;
  else if(P.step===1)h=`${top}<h3>${d('p1t')}</h3><p>${d('walk')}</p><label class="fld">${d('p1g')}<input id="pg" value="${esc(P.group)}" maxlength="28"></label><div style="display:flex;gap:16px;flex-wrap:wrap"><div class="fld">${d('p1p')}<div class="stepper"><button type="button" data-a="p-">−</button><b>${P.people}</b><button type="button" data-a="p+">+</button></div></div><div class="fld">${d('p1n')}<div class="stepper"><button type="button" data-a="n-">−</button><b>${P.nights}</b><button type="button" data-a="n+">+</button></div></div></div><div class="dep"><span>${d('p1dep')}</span><b>AED 100</b></div><div class="grow"></div><button class="btn pri" id="pb">${d('p1b')}</button>`;
  else if(P.step===2)h=`${top}<h3>${d('p2t')}</h3><p>${d('p2d')}</p><div class="shot" id="shot"></div><div class="grow"></div><button class="btn pri" id="pb">${d('p2b')}</button>`;
  else if(P.step===3)h=`${top}<h3>${d('p3t')}</h3><p>${d('p3d')}</p><div class="dep"><span>${d('p3s')}</span><b>AED 100</b></div><div class="dep"><span>${d('p1n')}</span><b>${P.nights}</b></div><div class="grow"></div><button class="btn pri" id="pb">${d('p3b')}</button>`;
- else if(P.step===4)h=`${top}<h3>${d('p4t')}</h3><p>${P.tries?d('p4again'):d('p4d')}</p><div class="choices">${['clean','light','heavy'].map(k=>`<button class="choice" data-k="${k}"><span class="th" data-k="${k}"></span>${T[lang][{clean:'scClean',light:'scLight',heavy:'scHeavy'}[k]]||T.en[{clean:'scClean',light:'scLight',heavy:'scHeavy'}[k]]}</button>`).join('')}<label class="choice" style="place-content:center;min-height:80px"><input type="file" id="pf" accept="image/*" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d4744" stroke-width="2" style="margin:0 auto"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${d('p4u')}</label></div>`;
+ else if(P.step===4)h=`${top}<h3>${d('p4t')}</h3><p>${P.tries?d('p4again'):d('p4d')}</p><label class="btn pri upb"><input type="file" id="pf" accept="image/*" class="vh"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>${d('p4u')}</span></label><p style="margin-top:8px">${d('p4or')}</p><div class="or3">${['clean','light','heavy'].map(k=>`<button class="choice" data-k="${k}"><span class="th" data-k="${k}"></span>${T[lang][{clean:'scClean',light:'scLight',heavy:'scHeavy'}[k]]||T.en[{clean:'scClean',light:'scLight',heavy:'scHeavy'}[k]]}</button>`).join('')}</div>`;
  else if(P.step===5)h=`${top}<h3>${d('p5t')}</h3><p id="pmt" hidden></p><div class="shot"><canvas id="pcv" width="640" height="480"></canvas></div><ul class="chk" id="pst">${d('p5s').map((t,i)=>`<li data-i="${i}">${esc(t)}</li>`).join('')}</ul>`;
 
  else if(P.step===6){const n=P.dets.length;
-  h=`${top}<h3>${d('pct')}</h3><img class="pshot" src="${P.shot}" alt=""><p class="ai ${n?'':'no'}">${n?`<b>${esc(d('pcAI').replace('{n}',n))}</b> ${countUp(P.dets.map(x=>({n:d(x.k)}))).map(([k,c])=>esc(k)+(c>1?' × '+c:'')).join(lang==='ar'?'، ':', ')}`:esc(d('pcNo'))}</p><fieldset class="ticks"><legend style="font-size:14px;margin-bottom:6px;padding:0">${d('pcQ')}</legend>${Object.entries(d('tk')).map(([k,v])=>`<label><input type="checkbox" value="${k}" ${P.ticks.includes(k)?'checked':''}>${esc(v)}</label>`).join('')}</fieldset><button class="btn pri" id="pb"></button>${n?`<button class="btn sec" id="pq">${d('pcDis')}</button>`:''}`}
+  h=`${top}<h3>${d('pct')}</h3><div id="pspot"></div><fieldset class="ticks"><legend style="font-size:14px;margin-bottom:6px;padding:0">${d('pcQ')}</legend>${Object.entries(d('tk')).map(([k,v])=>`<label><input type="checkbox" value="${k}" ${P.ticks.includes(k)?'checked':''}>${esc(v)}</label>`).join('')}</fieldset><button class="btn pri" id="pb"></button><button class="btn sec" id="pq">${d('pcDis')}</button>`}
  else if(P.step===7){const l=leftovers(),sc=scoreOf(l);
   if(P.out==='pass')h=`${top}<div class="res"><div class="conf">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*37%100)-50}px;--r:${i*47%360}deg;--d:${(i%6)*60}ms;background:${['#e5622a','#2e9a5f','#ffd58f','#0d4744'][i%4]}"></i>`).join('')}</div><div class="big" style="color:#2e9a5f">✓</div><h3>${d('p6pass')}</h3></div><div class="dep" style="background:#d8efe0"><span>${d('p6ref')}</span><b>✓</b></div><div class="badge"><svg width="36" height="36" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#f6c48a"/><path d="M8 38 C18 26 26 24 34 30 C40 26 46 28 50 34 V44 H8Z" fill="#d98443"/></svg><div><b>${d('p6pts')}</b><br>${d('p6badge')}</div></div><dl class="rcpt"><dt>${d('site')}</dt><dd>TM-A-014</dd><dt>${d('out')}</dt><dd>${sites[0].out}</dd><dt>${d('people')}</dt><dd>${P.people}</dd><dt>${d('deposit')}</dt><dd>${d('refunded')}</dd><dt>${d('loc')}</dt><dd>${d('locV')}</dd></dl><div class="grow"></div><button class="btn sec" id="pr">${d('p6r')}</button>`;
   else if(P.out==='review')h=`${top}<h3>${d('pwT')}</h3><p>${d('pwD')}</p><img class="pshot" style="height:200px" src="${P.shot}" alt=""><div class="dep"><span>${d('p3s')}</span><b>AED 100</b></div><div class="grow"></div><a class="btn pri" href="#detail">${d('pwB')}</a>`;
@@ -785,8 +908,9 @@ function ph(){const e=$('#ph');let h='';const top=`<div class="top"><span class=
   e.querySelectorAll('button.choice').forEach(b=>b.addEventListener('click',()=>{P.kind=b.dataset.k;P.img=null;go(5)}));
   $('#pf').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{P.kind=null;P.img=img;go(5)};img.src=URL.createObjectURL(f)})}
  if(P.step===5)phScan();
- if(P.step===6){const lab=()=>$('#pb').textContent=d(P.dets.length||P.ticks.length?'pcGo':'pcClear');lab();e.querySelectorAll('.ticks input').forEach(i=>i.addEventListener('change',()=>{P.ticks=[...e.querySelectorAll('.ticks input:checked')].map(x=>x.value);lab()}));const q=$('#pq');if(q)q.addEventListener('click',()=>settle('review'))}
+ if(P.step===6){const lab=()=>{$('#pb').textContent=d(P.dets.length||P.ticks.length?'pcGo':'pcClear');$('#pq').hidden=!P.dets.length;guide()};spot($('#pspot'),P.base,P.dets,lab);lab();e.querySelectorAll('.ticks input').forEach(i=>i.addEventListener('change',()=>{P.ticks=[...e.querySelectorAll('.ticks input:checked')].map(x=>x.value);lab()}));const q=$('#pq');if(q)q.addEventListener('click',()=>settle('review'))}
  const pb=$('#pb');if(pb)pb.addEventListener('click',next);
+ const sk=$('#psk');if(sk)sk.addEventListener('click',()=>go(4));
  const pr=$('#pr');if(pr)pr.addEventListener('click',()=>{fresh();ph()});
  e.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.a;if(a==='p-')P.people=Math.max(1,P.people-1);if(a==='p+')P.people=Math.min(30,P.people+1);if(a==='n-')P.nights=Math.max(1,P.nights-1);if(a==='n+')P.nights=Math.min(14,P.nights+1);const g=$('#pg');if(g)P.group=g.value||P.group;ph()}));
  const pg=$('#pg');if(pg)pg.addEventListener('input',()=>{P.group=pg.value.trim()||'Group'})}
@@ -799,7 +923,7 @@ async function autoDemo(){const tok=++autoTok;const ok=()=>tok===autoTok;$('#aut
 function flash(){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 function go(s){P.step=s;if(s<6){P.out=null;P.ticks=[]}ph()}
 /* one place decides what happens to the site, so the phone and the dashboard always agree */
-function settle(out){P.out=out;const s=sites[0];Object.assign(s,{group:P.group,people:P.people,out:nowT(),score:out==='crew'?null:scoreOf(out==='pass'?[]:leftovers()),shot:P.shot,found:P.dets.length,kind:P.kind||'light',crew:null});
+function settle(out){P.out=out;if(P.base&&out!=='pass')P.shot=picture(P.base,P.dets).toDataURL('image/jpeg',.85);const s=sites[0];Object.assign(s,{group:P.group,people:P.people,out:nowT(),score:out==='crew'?null:scoreOf(out==='pass'?[]:leftovers()),shot:P.shot,found:P.dets.length,kind:P.kind||'light',crew:null});
  s.status={fail:'flag',crew:'flag',review:'review',pass:'clean'}[out];s.dep=out==='pass'?'refunded':'held';
  feed(s.id,{fail:'feedFlag',crew:'feedFlag',review:'feedWait',pass:'feedClean'}[out]);selId=s.id;go(7);renderDash();toast(d({pass:'toastPass',review:'toastWait'}[out]||'toastFail'),out==='pass'||out==='review')}
 function next(){if(P.step===0){const b=$('#pb');b.disabled=true;setTimeout(()=>go(1),900);return}
@@ -808,9 +932,9 @@ function next(){if(P.step===0){const b=$('#pb');b.disabled=true;setTimeout(()=>g
  if(P.step===7){P.tries++;go(4);return}
  go(P.step+1)}
 async function phScan(){const cv=$('#pcv');let dets,base;
- if(P.img){fitImg(cv,P.img);$('#pst').firstElementChild.className='on';dets=await detectImg(P.img);if(P.step!==5||!cv.isConnected)return;base=()=>fitImg(cv,P.img);if(!dets){$('#pst').textContent=d('mErr');const retry=document.createElement('button');retry.className='btn pri';retry.textContent=lang==='ar'?'العودة إلى الفحص':'Back to scan choices';retry.onclick=()=>go(4);$('#pst').appendChild(retry);return}}
- else{dets=sceneDets(P.kind);base=()=>drawScene(cv,P.kind)}
- flash();const steps=[...document.querySelectorAll('#pst li')];const tk=[0,450,1100,1800];tk.forEach((ms,i)=>setTimeout(()=>{steps.forEach((l,j)=>l.className=j<i?'ok':j===i?'on':'')},ms));runScan(cv,base,dets,()=>{steps.forEach(l=>l.className='ok');P.dets=dets;P.shot=cv.toDataURL('image/jpeg',.82);setTimeout(()=>go(6),600)})}
+ if(P.img){fitImg(cv,P.img);$('#pst').firstElementChild.className='on';dets=await detectImg(P.img);if(P.step!==5||!cv.isConnected)return;{const im=P.img;base=c=>fitImg(c,im)}if(!dets){$('#pst').textContent=d('mErr');const retry=document.createElement('button');retry.className='btn pri';retry.textContent=lang==='ar'?'العودة إلى الفحص':'Back to scan choices';retry.onclick=()=>go(4);$('#pst').appendChild(retry);return}}
+ else{dets=sceneDets(P.kind);const kd=P.kind;base=c=>drawScene(c,kd)}
+ P.base=base;flash();const steps=[...document.querySelectorAll('#pst li')];const tk=[0,450,1100,1800];tk.forEach((ms,i)=>setTimeout(()=>{steps.forEach((l,j)=>l.className=j<i?'ok':j===i?'on':'')},ms));runScan(cv,()=>base(cv),dets,()=>{steps.forEach(l=>l.className='ok');P.dets=dets;P.shot=cv.toDataURL('image/jpeg',.85);setTimeout(()=>go(6),600)})}
 
 /* ---------- Dashboard ---------- */
 const NAMES=['Al Sahra Explorers','Falcon Ridge Crew','Bin Rashid Family','Oasis Riders','Liwa Night Owls','Dune Bashers Club','Al Hamra Friends','Mirage Campers','Red Sands Group','Sunset Majlis','Ghaf Tree Gang','Camel Trail Co.','Moreeb Climbers','Starlight Tent','Desert Rose Family','Najm Squad','Al Dhafra Scouts','Barchan Brothers','Sabkha Walkers','Qasr Al Sarab Team','Bedouin Breeze','Golden Hour Crew','Sand Fox Family','Dune Rangers','Silk Road Six','Liwa Date Farm Friends','Hilltop Majlis','Wind Ripple Club','Crescent Camp','Al Mirfa Riders'];
@@ -871,14 +995,14 @@ function calc(){const n=+$('#r1').value,f=+$('#r2').value,m=+$('#r3').value,k=+$
  $('#cmp').innerHTML=[[d('manual'),man,'#e3cfa8'],[d('withcc'),cc,'#ffb78f']].map(([l,v,c])=>`<div class="r"><span>${l}</span><span class="t"><i style="width:${(v/man*100).toFixed(1)}%;background:${c}"></i></span><span class="val">${Math.round(v).toLocaleString('en')} ${d('hrs')}</span></div>`).join('')}
 ['r1','r2','r3','r4','r5'].forEach(i=>$('#'+i).addEventListener('input',calc));
 
-function renderAll(){$('#autoBtn').textContent=autoTok%2?d('autoStop'):d('auto');ph();labResult();mUI();renderDash();calc()}
+function renderAll(){if(labRes&&labRes.base&&!$('#spot').hidden)spot($('#spot'),labRes.base,labRes.dets,labResult,true);$('#autoBtn').textContent=autoTok%2?d('autoStop'):d('auto');ph();labResult();mUI();renderDash();calc()}
 $('#autoBtn').addEventListener('click',()=>{if($('#autoBtn').textContent===d('autoStop')){autoTok++;$('#autoBtn').textContent=d('auto')}else autoDemo()});
 feed('TM-B-008','feedClean');feed('TM-C-012','feedFlag');feed('TM-A-007','feedClean');
 selId=sites.find(s=>s.status==='flag').id;
 applyLang();
 dial(null);
 const heroSvg=document.querySelector('.hero svg.scene');const hm=matchMedia('(max-width:700px)');const hf=()=>heroSvg.setAttribute('preserveAspectRatio',hm.matches?'xMaxYMax slice':'xMidYMax slice');hf();hm.addEventListener('change',hf);
-pressChip('heavy');$('#hint').hidden=true;drawScene($('#cv'),'heavy');labRes={dets:sceneDets('heavy')};{const pl=[];sceneDets('heavy').forEach(x=>box($('#cv').getContext('2d'),x,pl))}labResult();
+labResult();
 const secs=['how','app','lab','dash','rewards','impact'];const navIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(i=>navIO.observe(document.getElementById(i)));
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){loadModel();io.disconnect()}},{rootMargin:'400px'});io.observe($('#lab'));
 }

@@ -3,14 +3,17 @@
 const ORT=new URL('./',self.location.href).href; // the ort* files sit next to this one (ONNX Runtime Web 1.31.1, MIT)
 const MODELS=[
  // trained by our team during the hackathon on litter on streets, grass and sand, plus clean desert photos
- {file:'litter-model-ours.onnx',bytes:6440341,size:640,min:.32,types:['bottle','can','cup','film','paper','cig','glass','other']},
+ {file:'litter-model-ours.onnx',bytes:6440341,size:640,min:.32,more:.20,types:['bottle','can','cup','film','paper','cig','glass','other']},
  // a ready-made beach litter model by MDrakib-uddin. Only its very sure answers count
- {file:'litter-model-beach.onnx',bytes:5379362,size:640,min:.75,types:['film','bottle','cap','cup','other','other','other','film','film','other','bit','bit','other','other']}];
-const OVERLAP=.45,INSIDE=.7; // two boxes on the same item: keep the surer one
+ {file:'litter-model-beach.onnx',bytes:5379362,size:640,min:.75,more:.75,types:['film','bottle','cap','cup','other','other','other','film','film','other','bit','bit','other','other']},
+ // a small general model (YOLO26n by Ultralytics). We only ask it about bottles and cups, which it is good at counting
+ {file:'litter-model-bottles.onnx',bytes:5048760,size:640,min:.40,more:.25,types:{39:'bottle',40:'cup',41:'cup'}}];
+// min: sure enough to say there is litter. more: once something is found, also count weaker signs, so groups are not undercounted
+const OVERLAP=.55,INSIDE=.8; // two boxes on the same item: keep the surer one
 let sessions=null;
 
 async function get(name,tick){
-  let store=null;try{store=await caches.open('cleancheck-models-2');caches.delete('cleancheck-models-1')}catch{}
+  let store=null;try{store=await caches.open('cleancheck-models-3');caches.delete('cleancheck-models-2')}catch{}
   const hit=store&&await store.match(name);
   if(hit){const b=await hit.arrayBuffer();tick(b.byteLength);return b}
   const r=await fetch(name);if(!r.ok)throw Error(name+' '+r.status);
@@ -40,10 +43,10 @@ async function one(m,s,px){
   const o=res[s.outputNames[0]],[,rows,N]=o.dims,v=o.data,l=[];
   for(let j=0;j<N;j++){
     // how sure is the model that this is litter of any kind? add up its votes for every type
-    let no=1,best=0,t=0;for(let r=4;r<rows;r++){const q=v[r*N+j];no*=1-q;if(q>best&&m.types[r-4]){best=q;t=r-4}}
-    const c=1-no;if(c<m.min||!m.types[t])continue;
+    let no=1,best=0,t=0;for(let r=4;r<rows;r++){if(!m.types[r-4])continue;const q=v[r*N+j];no*=1-q;if(q>best){best=q;t=r-4}}
+    const c=1-no;if(c<m.more||!m.types[t])continue;
     const w=v[2*N+j]/n,h=v[3*N+j]/n;if(w*h>.65)continue; // something this big is the ground itself
-    l.push({k:m.types[t],c,b:[v[j]/n-w/2,v[N+j]/n-h/2,w,h]})}
+    l.push({k:m.types[t],c,sure:c>=m.min,b:[v[j]/n-w/2,v[N+j]/n-h/2,w,h]})}
   return nms(l);
 }
 onmessage=async e=>{const q=e.data;
@@ -52,6 +55,8 @@ onmessage=async e=>{const q=e.data;
     await load();
     const t0=performance.now(),all=[];
     for(let i=0;i<MODELS.length;i++)all.push(...await one(MODELS[i],sessions[i],q.px[MODELS[i].size]));
-    postMessage({type:'done',id:q.id,dets:nms(all),ms:Math.round(performance.now()-t0)});
+    // counting: ignore marks much weaker than the clearest one, but if there is clearly a group, look again for weaker ones too
+    const sure=nms(all.filter(x=>x.sure)),best=sure.length?sure[0].c:0,clear=sure.filter(x=>x.c>=best*.45);
+    postMessage({type:'done',id:q.id,dets:clear.length<2?clear:nms(all),ms:Math.round(performance.now()-t0)});
   }catch(err){sessions=null;postMessage({type:'error',id:q.id,message:String(err&&err.message||err)})}
 };
