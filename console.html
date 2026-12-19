@@ -38,7 +38,7 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body><div style="padding:12px;background:#183c38;color:white;font:14px system-ui">Falcon Labs • Prototype: fictional sites, simulated GPS, payments, QR and dispatch; baseline/departure scenes are examples. Sample scans are scripted; uploaded photos use general-purpose AI, not validated litter detection. No detections does not prove cleanliness. <a style="color:#ffe0a6" href="index.html">Switch interface</a></div>
+<body><div style="padding:12px 16px;background:#183c38;color:white;font:14px system-ui">Earlier concept screen, kept for reference. It uses sample data, a general AI that was not made for litter, and older refund rules. <a style="color:#ffe0a6" href="index.html">Open the current version</a></div>
 
 <style>
 .shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
@@ -258,7 +258,7 @@ button{font:inherit;color:inherit}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr}}
 </style>
 <section class="view" id="v-camper" hidden>
-  <div><h1 data-t="cTitle">The camper's 30-second checkout</h1><p class="mute" style="margin:0;max-width:68ch" data-t="cSub">Left: what the camper sees at marker TM-A-014. Right: what the console receives, live. Choose a messy site to see the fix-and-rescan loop.</p></div>
+  <div><h1 data-t="cTitle">The camper's checkout</h1><p class="mute" style="margin:0;max-width:68ch" data-t="cSub">Left: what the camper sees at marker TM-A-014. Right: what the console receives, live. Choose a messy site to see the fix-and-rescan loop.</p></div>
   <div class="cgrid">
     <div class="phone"><div class="screen"><div class="notch"></div><div class="sbar"><span>9:41</span><span>5G</span></div><div class="ph" id="ph"></div><div class="flash" id="flash"></div></div></div>
     <div class="mirror">
@@ -420,7 +420,7 @@ input[type=range]{width:100%;accent-color:var(--coral);height:30px}
   <div class="biz">
     <div class="panel"><h3 data-t="b1">Who pays</h3><p data-t="b1d">Camping-area operators license CleanCheck per marker per season, priced below the crew time it saves.</p></div>
     <div class="panel"><h3 data-t="b2">Who benefits</h3><p data-t="b2d">Environment teams get evidence and hotspot data; campers get instant refunds; partners reach eco-minded visitors.</p></div>
-    <div class="panel"><h3 data-t="b3">Why now</h3><p data-t="b3d">Phones run object detection offline, so it works on the dunes with weak signal and no new hardware.</p></div>
+    <div class="panel"><h3 data-t="b3">Why now</h3><p data-t="b3d">Phones can run AI in the browser, so campers need no new hardware. The page needs internet to load.</p></div>
   </div>
   <div class="road">
     <div class="panel"><div class="w" data-t="r1w">Phase 1 · Festival pilot</div><h3 data-t="r1t">100 markers in Zone A</h3><p data-t="r1d">Measure fail rate, rescan rate and crew time against a swept control zone.</p></div>
@@ -470,7 +470,7 @@ rTitle:'التأمين ونقاط حارس ليوا',rSub:'ترك النفايا
 bTitle:'الإحاطة: اجعل كل مغادرة قابلة للتحقق',bSub:'المسار 1: البيئة. المشكلة، وكيف يسد CleanCheck الفجوة، وما يوفّره، وكيف يتوسع.',pT:'النفايات تُكتشف بعد رحيل المخيّمين',pD:'حول تل مرعب تمتلئ مواقع التخييم المؤقتة خلال مهرجان ليوا الدولي. الزجاجات والأغلفة والأكياس المتروكة تضر بالحياة البرية والطبيعة. وبدون فحص عند المغادرة تكتشف الفرق النفايات بعد رحيل المجموعة، دون سجل بمن تركها.',v1:'اليوم',v1d:'الفرق تمسح كل موقع بعد المغادرة',v2:'الفجوة',v2d:'لا دليل على حالة الموقع أو من تركه',v3d:'فحص مصوّر ومقيّم لحظة المغادرة ومرتبط بالحجز',
 s1:'تسجيل الدخول',s1d:'علامة QR تربط المجموعة والحجز وتأمين 100 درهم بموقع واحد.',s2:'صورة قبل',s2d:'خط أساس حتى لا يُلام أحد على نفايات سابقة.',s3:'فحص ذكي عند المغادرة',s3d:'كشف على الجهاز يقيّم الموقع من 0 إلى 100.',s4:'استرداد أو تنظيف',s4d:'85 فأكثر يعيد التأمين فوراً، وأقل من ذلك يعرض ما يجب جمعه.',
 iT:'ساعات عمل الفرق الموفّرة خلال المهرجان',c1:'المواقع المشغولة في الليلة',c2:'المواقع التي تفشل في الفحص',c3:'دقائق تنظيف الموقع',c4:'ليالي المهرجان',c5:'تكلفة الفريق في الساعة (درهم)',mcT:'بطاقة النموذج',trT:'مصمم ليكون موثوقاً',tr1:'فحص الموقع',tr1d:'يجب التقاط الصورة على بعد 30 م من العلامة، ويُسجّل الوقت تلقائياً.',tr2:'صورتان قبل وبعد',tr2d:'تُقارن صورة المغادرة بخط أساس الوصول لنفس الموقع.',tr3:'تدقيق عشوائي',tr3d:'يزور الحراس 5% من المواقع الناجحة عشوائياً، والغش يُفقد التأمين.',tr4:'بدون حجز',tr4d:'المخيّمون العابرون يسجّلون عند العلامة برقم الهاتف.',cAssume:'نموذج توضيحي وليس نتائج مقاسة: بدون CleanCheck يُمسح كل موقع؛ ومعه تزور الفرق المواقع الفاشلة وتدقيقاً عشوائياً بنسبة 5%.',savedL:'ساعة عمل موفّرة',
-b1:'من يدفع',b1d:'مشغلو مناطق التخييم يرخّصون CleanCheck لكل علامة في الموسم، بسعر أقل من وقت الفرق الذي يوفره.',b2:'من يستفيد',b2d:'فرق البيئة تحصل على أدلة وبيانات النقاط الساخنة، والمخيّمون على استرداد فوري، والشركاء على زوار مهتمين بالبيئة.',b3:'لماذا الآن',b3d:'الهواتف تشغّل كشف الأجسام دون إنترنت، فيعمل على الكثبان بإشارة ضعيفة ودون أجهزة جديدة.',
+b1:'من يدفع',b1d:'مشغلو مناطق التخييم يرخّصون CleanCheck لكل علامة في الموسم، بسعر أقل من وقت الفرق الذي يوفره.',b2:'من يستفيد',b2d:'فرق البيئة تحصل على أدلة وبيانات النقاط الساخنة، والمخيّمون على استرداد فوري، والشركاء على زوار مهتمين بالبيئة.',b3:'لماذا الآن',b3d:'تستطيع الهواتف تشغيل الذكاء الاصطناعي في المتصفح، فلا حاجة لأجهزة جديدة. تحتاج الصفحة إلى الإنترنت للتحميل.',
 r1w:'المرحلة 1 · تجربة المهرجان',r1t:'100 علامة في المنطقة A',r1d:'قياس نسبة الفشل وإعادة الفحص ووقت الفرق مقارنة بمنطقة ضابطة.',r2w:'المرحلة 2 · الموسم',r2t:'جميع مناطق تل مرعب',r2d:'تدريب على صور محلية: أعقاب السجائر والقصدير والفحم وبقايا الطعام.',r3w:'المرحلة 3 · التوسع',r3t:'طائرات مسيّرة وصحارى أخرى',r3d:'مسح جوي للمناطق غير المحجوزة وخرائط للنقاط الساخنة لتوزيع الحاويات والدوريات.',foot:'هاكاثون تطوير 2026 · المسار 1: البيئة · عرض مفهوم، بيانات تجريبية',prev:'السابق',next:'التالي'
 }};
 const D={en:{
@@ -525,12 +525,12 @@ p1t:'تسجيل الدخول',p1g:'اسم المجموعة',p1p:'الأفراد'
 p2t:'صوّر الموقع عند الوصول',p2d:'هذه الصورة تحميك من نفايات تركتها المجموعة السابقة.',p2b:'التقط صورة قبل',
 p3t:'تم تسجيلك',p3d:'استمتع بتل مرعب. احتفظ بكيس للنفايات: سيُفحص الموقع عند المغادرة.',p3b:'جاهز للمغادرة',p3s:'التأمين محتجز',
 p4t:'فحص المغادرة',p4d:'صوّر الموقع كاملاً. اختر كيف يبدو:',p4again:'أعد الفحص بعد التنظيف:',p4u:'استخدم صورتي',
-p5t:'جارٍ فحص الأرض…',p5s:['تم التحقق من الموقع · 18 م من TM-A-014','رصد الأجسام على الرمال','تقييم الموقع','أُرسلت إلى لوحة التحكم · تُحفظ إن لم تتوفر إشارة'],
+p5t:'جارٍ فحص الأرض…',p5s:['موقع جغرافي محاكى · 18 م من TM-A-014','رصد الأجسام على الرمال','تقييم الموقع','أُرسلت إلى لوحة التحكم · تُحفظ إن لم تتوفر إشارة'],
 p6pass:'تم التحقق من نظافة الموقع',p6ref:'تمت إعادة 100 درهم إلى بطاقتك',p6pts:'+120 نقطة حارس ليوا',p6badge:'تم فتح شارة حارس الكثبان',
 p6fail:'بقيت بعض الأشياء',p6fix:'اجمعها وأعد الفحص. التأمين ما زال محتجزاً.',p6b:'نظّفت، أعد الفحص',p6r:'أعد العرض',
 e0:'تم مسح العلامة TM-A-014',e1:'تم التسجيل · تأمين 100 درهم محتجز',e2:'حُفظت صورة الوصول كخط أساس',e3:'المجموعة في الموقع',e4:'وصلت صورة المغادرة',eP:'نجح الفحص الذكي · أُعيد التأمين',eF:'فشل الفحص الذكي · التأمين محتجز وتم إبلاغ المخيّم',
 toastP:'TM-A-014 أصبح أخضر على الخريطة المباشرة',loc:'الموقع الجغرافي',locV:'تم التحقق · 18 م',walk:'بحجز أو بدونه: يمكن التسجيل عند العلامة مباشرة.',eG:'نجح فحص الموقع · الصورة على بعد 18 م من العلامة',ms:'تم التحليل في {n} ملّي ثانية على هذا الجهاز',aedL:'درهم موفّرة من تكلفة الفرق',welT:'أول زيارة؟',welD:'خذ جولة الحكّام خلال دقيقتين: الخريطة، ومغادرة مخيّم، والذكاء الاصطناعي المباشر، والأرقام.',welB:'ابدأ الجولة',welX:'سأستكشف بنفسي',
-mc:[['النموذج','COCO-SSD · MobileNet v2'],['الحجم','18 ميجابايت، يُخزّن بعد أول تحميل'],['التشغيل','على الهاتف ودون إنترنت بعد أول تحميل'],['الخصوصية','الصور تبقى على الجهاز؛ تُرسل الدرجة ومربعات المخلفات فقط'],['يرصد اليوم','الزجاجات والأكواب وبقايا الطعام والأغراض المتروكة'],['تضيف المرحلة 2','العلب والأكياس والأغلفة والقصدير وأعقاب السجائر والفحم (بتدريب على صور مخلفات الصحراء)']],toastF:'TM-A-014 أصبح أحمر على الخريطة المباشرة',
+mc:[['النموذج','COCO-SSD · MobileNet v2'],['الحجم','يُنزَّل النموذج من موقع خارجي'],['التشغيل','في المتصفح، ويحتاج إلى الإنترنت للتحميل'],['الخصوصية','تُفحص الصور المرفوعة داخل المتصفح ولا تُرسل إلى خادم'],['يرصد اليوم','الزجاجات والأكواب وبقايا الطعام والأغراض المتروكة'],['تضيف المرحلة 2','العلب والأكياس والأغلفة والقصدير وأعقاب السجائر والفحم (بتدريب على صور مخلفات الصحراء)']],toastF:'TM-A-014 أصبح أحمر على الخريطة المباشرة',
 rules:[['bottle','plastic'],['cup, wine glass','cup'],['bowl, fork, knife, spoon','pack'],['banana, apple, sandwich, pizza…','food'],['backpack, bag, umbrella, chair, ball…','left']],
 tour:[
  ['overview','هذه لوحة عمليات تل مرعب. كل نقطة موقع تخييم بعلامة QR. الأحمر يعني أن الذكاء الاصطناعي رصد نفايات عند مغادرة المجموعة.'],
