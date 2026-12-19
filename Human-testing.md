@@ -6,7 +6,7 @@ Three people tried the version with the litter AI, the checklist and the ranger 
 
 | | What happened | What we changed the same evening |
 |---|---|---|
-| **Tester 1** | Did not find the site straightforward. Could not find where to upload a photo, and that confused him | **Check a photo** is now the first button on the page and stays at the top while you scroll. The photo section moved up to right after the opening. In the app, the photo button is the biggest thing on the screen, and you can skip straight to it |
+| **Tester 1** | Did not find the site straightforward. Could not find where to upload a photo, and that confused him | **Check a photo** became the first button on the page and stays at the top while you scroll. The photo section moved up to right after the opening. In the app, the photo button became the biggest thing on the screen, and you could skip straight to it |
 | **Tester 2** | Found the upload and used it. Thought it was very cool to see the AI show what it found, but it always counted fewer bottles than there were | When there is clearly a group, the AI now looks again for weaker signs. We added a third small model that is good at bottles and cups. The result is now a proper reveal: items light up one by one with numbers and close-ups. You can tap the photo to add something it missed, or remove a mistake |
 | **Tester 3** | Found mistakes in the Arabic translation and found it harder to read | We rewrote all of the Arabic. The word we used for "camper" read as "the camp", and "check in" said "log in". We also changed the font, made the text bigger, gave the lines more room, and moved the drawing that sat behind the text |
 
@@ -19,7 +19,17 @@ Three people tried the version with the litter AI, the checklist and the ranger 
 
 It still counts too few in messy street photos, which is why people can correct it by hand.
 
-We did not time the testers. They have not tried the fixed version yet.
+We did not time the testers.
+
+**Later the same evening** we compared our site with good phone apps and saw that ours still felt like a long web page. We rebuilt it so that every screen has one clear thing to do, and kept what the testers asked for:
+
+| They said | In the rebuilt app |
+|---|---|
+| Could not find the upload | The camera is the main button on the first screen |
+| Counted too few bottles | Google Gemini can look closer, and you can tap the photo to add an item |
+| Arabic hard to read | All the Arabic was written again, in a new font |
+
+The testers have not tried the rebuilt app.
 
 ## Round 1 · 15 December 2026
 

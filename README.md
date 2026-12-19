@@ -1,53 +1,58 @@
+<p align="center"><a href="https://ahmedalnidawi.github.io/liwa-camp-checkout/"><img src="docs/hero.jpg" alt="CleanCheck: find the litter before you drive away. Three phone screens show litter marked in a photo, items being ticked off, and the deposit coming back." width="100%"></a></p>
+
 # CleanCheck
 
-Falcon Labs · Tatweer Hackathon 2026 · Track 1: Environment · Final submission
+**CleanCheck shows campers the litter they left while they can still pick it up.** The camper photographs the ground, AI marks each item, and a ranger returns the deposit when the site is clean.
 
+### [Open the app](https://ahmedalnidawi.github.io/liwa-camp-checkout/) · [Judges start here](JUDGES.md) · [Watch the demo](Working-core-demo.mp4) · [Problem, cost and pilot](docs/problem-and-plan.md)
+
+Falcon Labs · Tatweer Hackathon Edition 2 · Track 1: Environment
 **Team:** Obaid Alzaabi (team leader), Ahmed Al Nidawi, Mohamed Ali Al Remeithi
 
-**Live site:** https://ahmedalnidawi.github.io/liwa-camp-checkout/
+<img src="docs/screens.jpg" alt="Six screens: take a photo, see what is left, pick it up, the same spot clean, the ranger's check, and the Arabic version" width="100%">
 
-**Judges:** start with [JUDGES.md](JUDGES.md)
+## The problem
 
-## What it is
+- More than 700,000 people came to the last Liwa International Festival.
+- Before opening his camp in Liwa, one owner hired 60 people for two weeks to clear rubbish left by earlier campers.
+- Plastic was packed in the stomachs of 300 camels examined in Dubai since 2008.
 
-Litter at campsites is often found only after the campers have left. CleanCheck is a campsite checkout for Tal Moreeb, Liwa. Campers pay a refundable deposit when they arrive. Before they leave, they photograph the ground, AI marks the litter it can find, and a ranger approves the photo before the deposit goes back.
-
-| | |
-|---|---|
-| What we protect | The sand and wildlife around Tal Moreeb |
-| What threatens it | Bottles, cans, bags and wrappers left at temporary campsites |
-| How we reduce it | Campers see what they left while they are still there and can pick it up |
+Litter is usually found after everyone has left, and by then nobody knows whose it was. Sources are in [problem-and-plan.md](docs/problem-and-plan.md#1-the-problem-in-al-dhafra).
 
 ## How it works
 
-1. **Check in** at the site marker with a pretend AED 100 deposit.
-2. **Photograph the site** on arrival and again before leaving.
-3. **Three small AI models** check the leaving photo inside the browser. Each item lights up with a number and a close-up.
-4. **The camper corrects it**: tap the photo to add something the AI missed, remove a mistake, or tick a short checklist.
-5. **If there is litter**, the app lists what to pick up and the camper scans again.
-6. **If nothing is left**, a ranger sees the arrival and leaving photos side by side and either approves the refund or says they can see litter.
+1. **Arrive.** Photograph the site first, so nobody blames you for old litter.
+2. **Check.** Before leaving, photograph the ground. Our AI marks the litter on the phone, even without signal. With permission, Google Gemini looks closer and zooms in.
+3. **Pick up.** Tap each item as it goes in the bag. Add what the AI missed, or remove a mark that is wrong.
+4. **Prove it.** Photograph the same spot again. The app checks the ground, and whether it is the same place.
+5. **Finish.** The ranger scans your QR pass with a second phone and gives you a code. The AI never returns a deposit by itself.
 
-The AI never returns a deposit by itself. The page works in English and Arabic.
+## What makes it different
 
-## Try it
+| | |
+|---|---|
+| **Works with no signal** | Our own AI runs on the phone. After the first visit the app opens offline |
+| **Trained for sand** | We trained a model on about 4,800 litter pictures and 300 of clean desert |
+| **Two AIs** | Ours answers first. Gemini adds what it missed |
+| **Hard to fake** | The online result is signed, so changed numbers are caught. Rangers also see if the place looks different |
+| **No server for passes** | The result travels in the QR code from phone to phone |
+| **Fair** | Campers are not blamed for litter that was already there |
 
-Open the live site and tap **Check a photo now**. Photograph a bottle, can or bag on the ground, or use `test-photo.jpg` from this repository. The first check downloads about 32 MB, so use Wi-Fi.
+## How well the AI works
 
-To see the whole checkout, tap **Try the full app** and follow the dark green box above the phone.
+We ran the live app on 80 of our test photos, picked at random, and counted how many of the labelled pieces it found:
 
-The AI does not run if you open `index.html` straight from a folder. It needs to be on a website.
+| | Pieces really there | Our AI alone | Our AI and Gemini |
+|---|---|---|---|
+| 30 beach photos with several items | 106 | 70 (66%) | **91 (86%)** |
+| 25 street and grass photos with several items | 109 | 39 (36%) | 44 (40%) |
+| 25 clean desert photos | 0 | no false marks | 1 photo with a false mark |
 
-## The AI
+Cluttered street photos are still hard: both AIs miss many tiny pieces there. After this test we changed the app to keep all of our own marks and to zoom in when it finds three or more items. We have not measured that version yet.
 
-Three small models run in the browser, and their answers are combined.
+### The phone's AI alone
 
-1. **Our own model.** We took a street litter model and trained it further during the hackathon on about 4,800 pictures of litter on streets, grass and beach sand, plus 300 clean desert photos so it does not mistake dunes for litter. `train_model.py` shows exactly how.
-2. **A ready-made beach litter model.** We only use its very sure answers.
-3. **A ready-made everyday-objects model.** We only use it for bottles and cups, because a tester told us we counted too few bottles.
-
-When there is clearly a group of items, the AI also counts the ones it is less sure about. When there is only one, it stays strict.
-
-We tested the AI files used by the site in Chrome, on photos that were not used to train our model:
+Tested in Chrome on 867 photos that were not used to train our model:
 
 | Test | Result |
 |---|---|
@@ -59,67 +64,69 @@ We tested the AI files used by the site in Chrome, on photos that were not used 
 | Beach sand with no labelled litter | marked in 18 of 91 (20%). Some of these were real scraps nobody had labelled |
 | Wide beach shots with no labelled litter | marked in 28 of 60 (47%). Some of these were real scraps too |
 
-**Counting.** These are photos that really have two or more items:
-
-| | Really there | Counted before the tester's feedback | Counted now |
-|---|---|---|---|
-| 57 beach photos | 209 | 155 | 191 |
-| 53 street and grass photos | 212 | 84 | 93 |
-
 Please read these numbers with care:
 
-- "Found" means it marked at least one piece of litter. It found 78% of the single items on the beach and 39% on streets and grass. Messy piles are still counted too low, and tiny things like cigarette ends are often missed. It can also give an item the wrong name, such as calling a stone a cup.
-- The counts compare totals, so a few of the marks may be in the wrong place.
+- "Found" means it marked at least one piece. Alone, it found 78% of the single items on the beach and only 39% on streets and grass.
 - The beach photos come from the same collection as some of our training photos, so a new beach would probably score lower.
-- We chose how strict the AI should be using these same photos.
-- The wide shots are four photos joined together.
+- We chose how strict the AI should be using these same photos. The wide shots are four photos joined together.
 - We have not tested it on Liwa sand yet.
 
-This is why people can correct the AI, and why a ranger makes the final decision.
+## Changes since Milestone 3
 
-## What we changed after testing with people
+Since 15 December:
 
-**15 December.** Across our two projects we tested with six people we met on the street, none of them on our team. The ones who tried CleanCheck liked it, but wanted a bit more instruction. We added a guide that says what to tap at each step.
-
-**19 December.** Three people tried the version with the new AI:
-
-- One could not find where to upload a photo. **Check a photo** is now the first and biggest button.
-- One loved seeing what the AI found, but it counted too few bottles. We improved the counting, added a bottle model, and turned the result into a reveal you can tap to correct.
-- One found mistakes in the Arabic and found it hard to read. We rewrote the Arabic and made the text larger and clearer.
-
-They have not tried the fixed version yet. Notes are in `Human-testing.md`.
+- **New AI.** We trained our own litter model, added two ready-made ones, and added a closer look with Gemini.
+- **New app.** Every screen now has one clear thing to do, after a tester could not find where to upload a photo.
+- **Better counting.** A tester saw it count too few bottles. The app now zooms in, and people can add items by hand.
+- **New Arabic.** A tester found it hard to read, so we wrote it again in a clearer font.
+- **A real second phone.** The ranger's side used to be on the same page. Now it works through a QR pass.
+- **Arrival photo, same-place check and signed results**, so the system is fair and harder to cheat.
+- **Works offline** after the first visit.
+- **New proof.** [Sources, costs and a pilot plan](docs/problem-and-plan.md), and a test that runs the whole flow with two phones.
 
 ## What is not real yet
 
-- The QR scan, location, payments and cleaning crews are simulated.
-- Results for the sample pictures are scripted. Only your own photos go through the AI.
-- The phone and the ranger's dashboard are on the same page. A real version needs a server to send photos between them.
-- The hours saved in the impact section come from a calculator with numbers you can change. They are not measured.
+- The AED 100 deposit and the campsite number are for practice. No money moves.
+- The ranger's 4-digit code is worked out on the phone, so someone who reads our code could find it. A real version needs ranger accounts and a small server.
+- The signed result and the same-place check need internet. Without it the ranger sees "Not used" and "Not checked".
+- We have not tested it at a real campsite in Liwa.
+
+## Run it
+
+```
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000. Opening the file directly is not enough, because the AI needs a web address. To run the test:
+
+```
+npm install playwright
+npx playwright install chromium
+node browser-test.js
+```
 
 ## Files
 
-- `JUDGES.md`: proof, diagram and how to run it
-- `index.html`: the prototype
-- `litter-worker.js`: runs the three AI models in the browser
-- `litter-model-ours.onnx`: the AI model we trained
-- `litter-model-beach.onnx`: the ready-made beach model
-- `litter-model-bottles.onnx`: the ready-made model we use for bottles and cups
-- `train_model.py`: how we trained ours
-- `ort.wasm.min.js`, `ort-wasm.js`, `ort-wasm.wasm`: the engine that runs the models
-- `console.html`: an earlier concept screen, kept for reference
-- `Working-core-demo.mp4`: a screen recording of the site, clicked through by a script
-- `test-photo.jpg`: a photo to try the AI with
-- `browser-test.js`: runs the whole checkout and prints PASS or FAIL
-- `Automated-test-results.txt`: browser checks
-- `Human-testing.md`: tester feedback and what we changed
+| File | What it is |
+|---|---|
+| `index.html`, `src/` | The app. `src/app.js` is the logic, `src/text.js` holds all the English and Arabic |
+| `about.html` | The idea, the proof and the plan, inside the app |
+| `litter-worker.js` | Runs the three AI models on the phone |
+| `litter-model-ours.onnx`, `train_model.py` | The model we trained, and how |
+| `litter-model-beach.onnx`, `litter-model-bottles.onnx` | The ready-made models |
+| `gemini-worker.js` | The online check, on Cloudflare. The API key is a secret there and is not in this repository |
+| `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png` | Offline use, and adding the app to a home screen |
+| `ort.wasm.min.js`, `ort-wasm.js`, `ort-wasm.wasm`, `qrcode.js` | Libraries that run the AI and draw the QR code |
+| `browser-test.js`, `Automated-test-results.txt`, `test-photo.jpg` | Tests |
+| `Human-testing.md` | What testers said and what we changed |
+| `docs/` | Pictures, and the problem, cost and pilot |
 
 ## Credits
 
 - Our model started from the YOLOv8n model in [Litter_Lens](https://github.com/kanakesh2006/Litter_Lens) by kanakesh2006
-- Beach model and beach photos: [Cox's Bazar beach waste project](https://github.com/MDrakib-uddin/Cox_s-Bazar-Sea-Beach-Waste-Detection-using-YOLO11) by MDrakib-uddin (code MIT, photos CC BY 4.0). `test-photo.jpg` and the photos in the demo video are from this set
-- Street and grass photos: [TACO](http://tacodataset.org/) by Pedro Proença and Pedro Simões, using the copy in [Trash-detection](https://github.com/mareckfrie/Trash-detection) by mareckfrie (CC BY 4.0)
+- Beach model and beach photos: [Cox's Bazar beach waste project](https://github.com/MDrakib-uddin/Cox_s-Bazar-Sea-Beach-Waste-Detection-using-YOLO11) by MDrakib-uddin (code MIT, photos CC BY 4.0). `test-photo.jpg` is from this set. We made the two sample photos by combining sand and litter from it
+- Bottle and cup model: YOLO26n by [Ultralytics](https://github.com/ultralytics/ultralytics), trained by them on the COCO photo set (AGPL-3.0). All three models were made with Ultralytics YOLO (AGPL-3.0)
+- Street and grass photos: [TACO](http://tacodataset.org/) by Pedro Proença and Pedro Simões, using the copy in [Trash-detection](https://github.com/mareckfrie/Trash-detection) by mareckfrie (CC BY 4.0). The 2,400 street pictures we trained on are varied copies of about 1,000 photos
 - Clean desert photos: the desert folder of a public landscape photo set. We used them for training and testing only and do not share them here
-- Bottle and cup model: YOLO26n by [Ultralytics](https://github.com/ultralytics/ultralytics), trained by them on the COCO photo set (AGPL-3.0)
-- All three models were made with Ultralytics YOLO (AGPL-3.0)
-- [ONNX Runtime Web](https://onnxruntime.ai/) by Microsoft (MIT) runs them in the browser
-- We used AI tools to help write the code and train the model
+- Online check: Google Gemini
+- [ONNX Runtime Web](https://onnxruntime.ai/) by Microsoft (MIT), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT), Alexandria font (SIL Open Font License)

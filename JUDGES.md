@@ -1,76 +1,86 @@
 # CleanCheck: proof for the judges
 
-Track 1: Environment · Falcon Labs
+Track 1: Environment · Falcon Labs · [Back to the README](README.md)
 
 **Open this first:** https://ahmedalnidawi.github.io/liwa-camp-checkout/
 
+## Where to find each thing
+
+| You want to see | Short answer | Where |
+|---|---|---|
+| **It works** | Live app in English and Arabic. It opens offline after one visit | [Two-minute tour](#see-it-work-in-two-minutes) · [Run the test](#technical-notes) |
+| **The AI works** | Our AI and Gemini together found 86% of the pieces in 30 random beach photos | [Evidence](#evidence-that-it-works) |
+| **The problem is real** | A Liwa camp owner needed 60 people for two weeks to clear old camping rubbish | [Problem](docs/problem-and-plan.md#1-the-problem-in-al-dhafra) |
+| **People used it** | Nine people outside our team tried our projects. Three tried the AI version of CleanCheck, and their problems shaped this one | [Human-testing.md](Human-testing.md) |
+| **It is new** | It works with no signal, our model is trained for sand, and the result goes from phone to phone in a QR code | [What is new](#what-is-new-here) |
+| **It can really happen** | Refundable camping deposits already exist in the UAE. It needs no new equipment | [Cost and pilot](docs/problem-and-plan.md#4-who-runs-it-and-what-it-costs) |
+
 ## See it work in two minutes
 
-1. Open the live site and tap **Check a photo now**. Choose `test-photo.jpg` from this repository, or photograph any bottle, can or bag on the ground. The first time, the AI downloads about 32 MB.
-2. Watch it light up and count what it found. Tap the photo to add something it missed, or tap the cross to remove a mistake.
-3. For the whole checkout, tap **Try the full app** and follow the dark green box above the phone. After the pick-up list, scan again with **Clean site**, send it to the ranger, then play the ranger and approve it.
+1. Open the link on a phone and tap **Start**, then **Check my campsite**. Photograph a few bottles, cans or wrappers on the ground. No litter near you? Go back and tap **Try it with a sample photo**. The first check downloads about 32 MB, so use Wi-Fi.
+2. Say yes to **Look closer online** to let Google Gemini check the photo too.
+3. Tap the items as you pick them up, then take the after photo.
+4. Send it to the ranger. Scan the QR code with a **second phone**, approve it and type the 4-digit code into the first phone. With only one phone, tap **Be the ranger here**.
+5. **Try to cheat:** take the after photo somewhere else. With internet on, the app asks if it is the same spot, and the ranger sees the answer.
 
-No time? `Working-core-demo.mp4` is a one-minute screen recording of the same thing.
+No time? [`Working-core-demo.mp4`](Working-core-demo.mp4) shows the whole thing in under a minute.
 
 ## What is real and what is not
 
 | Part | Status |
 |---|---|
-| AI check on your own photo | **Real.** Three models run live in your browser |
-| Adding or removing items by hand | **Real**, and the ranger sees the corrected picture |
-| Camper checklist, pick-up list and re-scan | **Real** |
-| Ranger sees both photos and approves or refuses | **Real**, but on the same page as the phone |
-| Map, flagged sites and activity list for TM-A-014 | **Real**, they follow what you do |
+| AI on the phone | **Real.** Three models run in your browser, also without internet |
+| Closer look with Google Gemini | **Real**, with permission and internet. If it is busy, the phone's own result stays |
+| Same-place check and signed result | **Real**, with internet. Without it the ranger sees "Not checked" and "Not used" |
+| Arrival photo, adding and removing marks, pick-up list, after photo | **Real** |
+| QR pass to a second phone, ranger's list and download | **Real** |
+| Ranger's 4-digit code | **Works**, but it is worked out on the phone, so someone who reads our code could find it |
 | English and Arabic | **Real** |
-| The three drawn sample scenes | Scripted results, for a quick demo |
-| The other 29 campsites, groups, points and partner offers | Sample data |
-| QR scan, location, deposit payment, cleaning crews | Simulated |
-| Hours and money saved in the impact section | A calculator with numbers you can change, not measured |
+| Sample campsite photo | Made by combining real sand and real litter photos. The AI really checks it |
+| AED 100 deposit and campsite number | Practice only. No money moves |
 
 ## How it works
 
 ```mermaid
 flowchart TD
-  A["Camper takes a photo"] --> B["Page shrinks it to 640 x 640"]
-  B --> C["litter-worker.js runs in the browser"]
-  C --> D["Our litter model"]
-  C --> E["Beach litter model"]
-  C --> K["Bottle and cup model"]
-  D --> F["Answers are combined and double marks removed"]
-  E --> F
-  K --> F
-  F --> L["Items light up with numbers and close-ups"]
-  L --> G["Camper adds what was missed and removes mistakes"]
-  G -->|"Litter left"| H["List of what to pick up"]
-  H --> A
-  G -->|"Nothing left, or the AI is wrong"| I["Ranger sees arrival and leaving photos"]
-  I -->|"Approves"| J["Deposit returned (simulated)"]
-  I -->|"Sees litter"| H
+  Z["Arrival photo: what was already there"] --> A["Leaving photo"]
+  A --> B["Our AI checks it on the phone"]
+  B --> C{"Internet and permission?"}
+  C -->|"Yes"| D["Gemini looks closer and zooms in"]
+  C -->|"No"| E["Marks and a count on the photo"]
+  D --> E
+  E --> F["Camper picks up each item, adds or removes marks"]
+  F --> G["After photo: is it clean, and is it the same place?"]
+  G -->|"Litter left"| F
+  G -->|"Clean"| H["QR pass, with a signature if the online check was used"]
+  H --> I["Ranger scans it with a second phone"]
+  I -->|"Sees litter"| F
+  I -->|"Approves"| J["4-digit code, deposit returned (practice)"]
 ```
 
-Photos are never uploaded. There is no server, so everything stays in the browser.
+**What travels where**
+
+| Data | Where it goes |
+|---|---|
+| Photos | They stay on the phone. If the camper says yes, a smaller copy goes through our Cloudflare service to Google Gemini. Our service does not store it |
+| The result | Inside the QR code, after the `#` in the link, so it is not sent to any website |
+| The ranger's list | Saved in the ranger's own browser. It can be downloaded as a spreadsheet file |
 
 ## Technical notes
 
 | File | What it does |
 |---|---|
-| `index.html` | The whole site. `detectImg` prepares the photo, `spot` shows what was found and lets people correct it, `settle` decides what happens to a campsite, `renderDash` draws the ranger's view |
-| `litter-worker.js` | Loads the three models, runs them in the background and combines their answers |
-| `litter-model-ours.onnx` | The model we trained |
-| `litter-model-beach.onnx` | A ready-made beach litter model |
-| `litter-model-bottles.onnx` | A ready-made model we use only for bottles and cups |
-| `train_model.py` | How we trained ours, and on which photos |
-| `browser-test.js` | Runs the whole checkout and prints PASS or FAIL |
+| `src/app.js` | The app. `check` runs both AIs, `quarters` zooms in, `merge` joins their answers, `passData` is what the ranger receives, `verify` checks the signature |
+| `src/text.js` | Every word in English and Arabic |
+| `litter-worker.js` | Runs the three models in the background and combines them |
+| `gemini-worker.js` | The online check on Cloudflare Workers. `sign` signs the result. The API key is a secret there |
+| `sw.js` | Lets the app open without internet |
+| `train_model.py` | How we trained our model |
+| `browser-test.js` | Runs the whole flow with two separate phones and prints PASS or FAIL |
 
-**Run it yourself.** The AI needs the page to be on a web address, so opening the file directly is not enough:
+**Run it:** `python3 -m http.server 8000`, then open http://localhost:8000. Opening the file directly is not enough, because the AI needs a web address.
 
-```
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000.
-
-**Run the test:**
+**Test it:**
 
 ```
 npm install playwright
@@ -78,32 +88,51 @@ npx playwright install chromium
 node browser-test.js
 ```
 
+There is no framework and nothing to build.
+
 ## Evidence that it works
 
-We tested the AI files used by the site in Chrome, on photos that were not used to train our model:
+### Both AIs together
+
+We ran the live app on 80 of our test photos, picked at random, and counted how many of the labelled pieces it found:
+
+| | Pieces really there | Our AI alone | Our AI and Gemini |
+|---|---|---|---|
+| 30 beach photos with several items | 106 | 70 (66%) | **91 (86%)** |
+| 25 street and grass photos with several items | 109 | 39 (36%) | 44 (40%) |
+| 25 clean desert photos | 0 | no false marks | 1 photo with a false mark |
+
+Cluttered street photos are still hard: both AIs miss many tiny pieces there. After this test we changed the app to keep all of our own marks and to zoom in when it finds three or more items. We have not measured that version yet.
+
+### The phone's AI alone, on 867 photos
 
 - Litter on a sandy beach: found in **194 of 200** photos (97%)
 - Litter on streets and grass: found in **68 of 86** photos (79%)
 - Clean desert photos: marked something by mistake in **14 of 200** (7%)
-- Counting: in 57 beach photos with several items there were 209 items. It counted 155 before our testers' feedback and **191** after
 
-"Found" means it marked at least one piece. It still counts messy piles too low, it often misses tiny things like cigarette ends, and we have not tested it on Liwa sand yet. The README has the full results and their limits. Feedback from people is in `Human-testing.md`.
+"Found" means it marked at least one piece. None of the photos were used to train our model, but the beach ones come from the same collection as some of our training photos. We have not tested on Liwa sand yet. The [README](README.md#how-well-the-ai-works) has every result and its limits.
 
 ## What is new here
 
-- **The AI is never the judge.** It can only point at litter. A camper confirms, and a ranger decides. See `settle` in `index.html`.
-- **A model trained for sand.** We trained it on street, grass and beach litter together, and added 300 clean desert photos so it learns that bare dunes are not litter. See `train_model.py`.
-- **It adds up its doubts.** If the model is unsure whether something is a cup or a bottle, it still counts as litter. When it sees a clear group, it also counts the items it is less sure about. See `one` in `litter-worker.js`.
-- **You can argue with it.** People tap the photo to add or remove items, and the ranger sees the corrected picture.
-- **No server and no new hardware.** The check runs on the camper's own phone, and the photo stays there.
+Other projects use before and after photos at campsites too, and we name them in [problem-and-plan.md](docs/problem-and-plan.md#3-what-already-exists). This is what we do differently:
+
+| What is new | Where to see it |
+|---|---|
+| **The check works in the desert, without signal.** Online AI is an extra, not a requirement | Turn on airplane mode after the first visit · `litter-worker.js` |
+| **A model trained for sand**, with 300 clean desert photos so it learns that bare dunes are not litter | `train_model.py` |
+| **Two AIs that cover for each other** | `merge` in `src/app.js` |
+| **No server for passes.** The result travels inside the QR code from one phone to another | `passData` in `src/app.js` |
+| **A signed result.** If someone changes the numbers, the ranger sees "Numbers were changed" | `sign` in `gemini-worker.js` |
+| **The AI is never the judge.** The camper can disagree, the ranger sees how often they did, and the ranger decides | `rangerOne` in `src/app.js` |
+| **It rewards finishing.** The deposit is shown as waiting for you, and the sky turns from night to morning as the ground gets cleaner | Tap the items in the app |
 
 ## What we did not make ourselves
 
-We started from existing models and photo sets, and we used AI tools to help write the code and train the model. Everything is credited in the README.
+We started from existing models and photo sets, the online check uses Google Gemini, and we used AI tools to help write the code and train the model. Everything is credited in the [README](README.md#credits).
 
 ## How the work went
 
 - **10 December:** plan and problem
 - **15 December:** first working version, tested with people
-- **18 December:** step change after that feedback: new AI, camper checklist and ranger approval
-- **19 December:** three more people tested it. One could not find the upload, one saw it count too few bottles, and one found the Arabic hard to read. We fixed all three the same day
+- **18 December:** new AI, camper checklist and ranger approval
+- **19 December:** three more people tested it. We fixed what they found, rebuilt the app, added Gemini, made the ranger's side work on a second phone, and added the arrival photo, same-place check and signed results

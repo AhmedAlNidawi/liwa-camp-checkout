@@ -1,33 +1,41 @@
 CleanCheck: automated browser checks
 19 December 2026, Chrome, at phone size (390 x 844) and laptop size (1366 x 768)
 
-FINDING THE PHOTO BUTTON
-PASS  The first button on the page opens the photo picker
-PASS  "Skip to the photo" goes straight to the photo step in the app
-PASS  "Check another photo" opens the photo picker again
-
-THE AI RESULT
-PASS  A real photo of a bottle on sand is found and counted
-PASS  A real photo of a can is caught through the phone screen
+THE APP (browser-test.js runs these, with two separate phones)
+PASS  An arrival photo records what was already there
+PASS  The app remembers it for later
+PASS  Our AI finds the bottle in a real photo
 PASS  Tapping the photo adds something the AI missed
-PASS  The cross removes a mistake
-PASS  The marked picture can be saved
-PASS  A photo is still checked with the internet off, once the models have loaded
-
-CHECKOUT
-PASS  Items from the AI, the camper's taps and the checklist all join the pick-up list
-PASS  The deposit stays held and the dashboard shows the site as flagged
-PASS  A clean scene is not approved by the AI alone. It waits for a ranger
-PASS  Ranger approval returns the simulated deposit
-PASS  The camper can say the AI is wrong, and a ranger decides
-PASS  The ranger can refuse, and the deposit stays held
-
-PAGE
-PASS  Arabic switches the page to right-to-left, with no English sentences left
-PASS  No sideways scrolling at either size, in either language
+PASS  Tapping a mark can remove it
+PASS  Our AI counts all 8 items in the sample campsite
+PASS  Picking one up leaves 7 to go
+PASS  If the litter is still there, the camper cannot continue without picking it up or disagreeing
+PASS  The clean photo passes, with before and after side by side
+PASS  The pass opens on a second phone
+PASS  The ranger sees what was there on arrival
+PASS  A wrong code does not return the deposit
+PASS  The ranger's code returns the (pretend) deposit
+PASS  The app keeps a running total
+PASS  Arabic turns the app right to left
 Page errors: none
 
-AI ACCURACY (the AI files used by the site, in real Chrome)
+ALSO CHECKED
+PASS  The camera inside the app takes a photo (with a pretend camera)
+PASS  The app opens and the AI still counts with the internet off, after one visit
+PASS  If the online check is busy, the app tries again. If it fails, the phone's own count stays
+PASS  If the after photo looks like another place, the app asks, and the ranger sees it
+PASS  Changing the count or the pass ID makes the signature wrong
+PASS  The ranger can refuse, and the camper has to take a new photo
+PASS  No sideways scrolling, in either language
+
+BOTH AIS TOGETHER (the live app with Google Gemini, 80 random photos, 19 December)
+30 beach photos, 106 pieces:         our AI alone found 70 (66%), with Gemini 91 (86%)
+25 street and grass, 109 pieces:     our AI alone found 39 (36%), with Gemini 44 (40%)
+25 clean desert photos:              our AI alone marked 0 by mistake, with Gemini 1
+After this test we changed how the two are combined. That version has not been measured.
+The browser tests above do not use Gemini.
+
+ACCURACY OF THE PHONE'S OWN AI (in real Chrome)
 Litter on a sandy beach:             found in 194 of 200 photos (97%), 274 of 352 single items (78%)
 Litter on streets and grass:         found in 68 of 86 photos (79%), 96 of 245 single items (39%)
 Wide shots, litter looks small:      found in 99 of 110 photos (90%), 104 of 130 single items (80%)
@@ -42,5 +50,5 @@ COUNTING, photos that really have two or more items
 
 None of these photos were used to train our model. Some come from the same photo sets.
 
-Not checked: photos taken on Liwa sand, real phones, and the separate console.html screen.
+Not checked: photos taken on Liwa sand, the rebuilt app on many different phones, and the separate console.html screen.
 These are technical checks. They are not human testing.
