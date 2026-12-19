@@ -21,7 +21,8 @@ Track 1: Environment · Falcon Labs · [Back to the README](README.md)
 2. Say yes to **Look closer online** to let Google Gemini check the photo too.
 3. Tap the items as you pick them up, then take the after photo.
 4. Send it to the ranger. Scan the QR code with a **second phone**, approve it and type the 4-digit code into the first phone. With only one phone, tap **Be the ranger here**.
-5. **Try to cheat:** take the after photo somewhere else. With internet on, the app asks if it is the same spot, and the ranger sees the answer.
+5. Open **See your trip report**, then look at **Guide** and **Trips** at the bottom.
+6. **Try to cheat:** take the after photo somewhere very different. With internet on, the ranger sees whether the AI thinks it is the same place.
 
 No time? [`Working-core-demo.mp4`](Working-core-demo.mp4) shows the whole thing in under a minute.
 
@@ -34,6 +35,8 @@ No time? [`Working-core-demo.mp4`](Working-core-demo.mp4) shows the whole thing 
 | Same-place check and signed result | **Real**, with internet. Without it the ranger sees "Not checked" and "Not used" |
 | Arrival photo, adding and removing marks, pick-up list, after photo | **Real** |
 | QR pass to a second phone, ranger's list and download | **Real** |
+| Trip report, trip history and the tip for next time | **Real**, made from what was found in your photo. "See an example report" uses made-up numbers and says so |
+| Guide, live weather for Liwa, litter reports with location | **Real**. The sources are linked in the app |
 | Ranger's 4-digit code | **Works**, but it is worked out on the phone, so someone who reads our code could find it |
 | English and Arabic | **Real** |
 | Sample campsite photo | Made by combining real sand and real litter photos. The AI really checks it |
@@ -71,6 +74,7 @@ flowchart TD
 | File | What it does |
 |---|---|
 | `src/app.js` | The app. `check` runs both AIs, `quarters` zooms in, `merge` joins their answers, `passData` is what the ranger receives, `verify` checks the signature |
+| `src/trip.js` | The guide, the weather, litter reports and the trip report |
 | `src/text.js` | Every word in English and Arabic |
 | `litter-worker.js` | Runs the three models in the background and combines them |
 | `gemini-worker.js` | The online check on Cloudflare Workers. `sign` signs the result. The API key is a secret there |
@@ -124,15 +128,16 @@ Other projects use before and after photos at campsites too, and we name them in
 | **No server for passes.** The result travels inside the QR code from one phone to another | `passData` in `src/app.js` |
 | **A signed result.** If someone changes the numbers, the ranger sees "Numbers were changed" | `sign` in `gemini-worker.js` |
 | **The AI is never the judge.** The camper can disagree, the ranger sees how often they did, and the ranger decides | `rangerOne` in `src/app.js` |
+| **The report writes itself.** Nobody counts rubbish by hand. One photo gives the types, the comparison and a tip for next time | Finish a check, then **See your trip report** |
 | **It rewards finishing.** The deposit is shown as waiting for you, and the sky turns from night to morning as the ground gets cleaner | Tap the items in the app |
 
 ## What we did not make ourselves
 
-We started from existing models and photo sets, the online check uses Google Gemini, and we used AI tools to help write the code and train the model. Everything is credited in the [README](README.md#credits).
+We started from existing models and photo sets, the online check uses Google Gemini, and we used AI tools to train the model. Everything is credited in the [README](README.md#credits).
 
 ## How the work went
 
 - **10 December:** plan and problem
 - **15 December:** first working version, tested with people
 - **18 December:** new AI, camper checklist and ranger approval
-- **19 December:** three more people tested it. We fixed what they found, rebuilt the app, added Gemini, made the ranger's side work on a second phone, and added the arrival photo, same-place check and signed results
+- **19 December:** three more people tested it. We fixed what they found, rebuilt the app, added Gemini, made the ranger's side work on a second phone, added the arrival photo, same-place check and signed results, and then the guide, litter reports and trip report

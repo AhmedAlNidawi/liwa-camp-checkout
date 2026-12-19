@@ -2,14 +2,17 @@
 
 # CleanCheck
 
-**CleanCheck shows campers the litter they left while they can still pick it up.** The camper photographs the ground, AI marks each item, and a ranger returns the deposit when the site is clean.
+**CleanCheck shows campers the litter they left while they can still pick it up.** The camper photographs the ground, AI marks each item, and a ranger returns the deposit when the site is clean. It helps before, during and after the trip.
 
 ### [Open the app](https://ahmedalnidawi.github.io/liwa-camp-checkout/) · [Judges start here](JUDGES.md) · [Watch the demo](Working-core-demo.mp4) · [Problem, cost and pilot](docs/problem-and-plan.md)
 
 Falcon Labs · Tatweer Hackathon Edition 2 · Track 1: Environment
 **Team:** Obaid Alzaabi (team leader), Ahmed Al Nidawi, Mohamed Ali Al Remeithi
 
-<img src="docs/screens.jpg" alt="Six screens: take a photo, see what is left, pick it up, the same spot clean, the ranger's check, and the Arabic version" width="100%">
+<img src="docs/screens.jpg" alt="Eight screens: the packing guide, the camp screen, litter marked in a photo, picking it up, the same spot clean, the ranger's check, the trip report, and the Arabic version" width="100%">
+
+<sub>Weather and trip report numbers in this picture are examples.</sub>
+
 
 ## The problem
 
@@ -26,6 +29,18 @@ Litter is usually found after everyone has left, and by then nobody knows whose 
 3. **Pick up.** Tap each item as it goes in the bag. Add what the AI missed, or remove a mark that is wrong.
 4. **Prove it.** Photograph the same spot again. The app checks the ground, and whether it is the same place.
 5. **Finish.** The ranger scans your QR pass with a second phone and gives you a code. The AI never returns a deposit by itself.
+
+## The whole trip
+
+| When | What the app does |
+|---|---|
+| **Before** | A packing list, the rules and fines in Al Dhafra, and live weather for Liwa with a warning on windy days |
+| **At camp** | An arrival photo, steps to follow before leaving, the animals that live here, and emergency numbers |
+| **Any time** | Report litter that isn't yours. The AI counts it, you add your location and share it |
+| **Leaving** | The check, the pick-up list and the ranger's pass |
+| **After** | A trip report: what your litter was made of, how it compares with your last trip, and **one thing to change next time**. The app reminds you at the start of the next trip |
+
+The report needs no counting by hand. The AI already knows what was in the photo.
 
 ## What makes it different
 
@@ -76,7 +91,8 @@ Please read these numbers with care:
 Since 15 December:
 
 - **New AI.** We trained our own litter model, added two ready-made ones, and added a closer look with Gemini.
-- **New app.** Every screen now has one clear thing to do, after a tester could not find where to upload a photo.
+- **New app.** The camera is now the main button, after a tester could not find where to upload a photo.
+- **The whole trip.** A camp guide, live weather, litter reports and a trip report with one tip for next time.
 - **Better counting.** A tester saw it count too few bottles. The app now zooms in, and people can add items by hand.
 - **New Arabic.** A tester found it hard to read, so we wrote it again in a clearer font.
 - **A real second phone.** The ranger's side used to be on the same page. Now it works through a QR pass.
@@ -109,7 +125,7 @@ node browser-test.js
 
 | File | What it is |
 |---|---|
-| `index.html`, `src/` | The app. `src/app.js` is the logic, `src/text.js` holds all the English and Arabic |
+| `index.html`, `src/` | The app. `src/app.js` is the check and the ranger, `src/trip.js` is the guide, weather and reports, `src/text.js` holds all the English and Arabic |
 | `about.html` | The idea, the proof and the plan, inside the app |
 | `litter-worker.js` | Runs the three AI models on the phone |
 | `litter-model-ours.onnx`, `train_model.py` | The model we trained, and how |
@@ -128,5 +144,6 @@ node browser-test.js
 - Bottle and cup model: YOLO26n by [Ultralytics](https://github.com/ultralytics/ultralytics), trained by them on the COCO photo set (AGPL-3.0). All three models were made with Ultralytics YOLO (AGPL-3.0)
 - Street and grass photos: [TACO](http://tacodataset.org/) by Pedro Proença and Pedro Simões, using the copy in [Trash-detection](https://github.com/mareckfrie/Trash-detection) by mareckfrie (CC BY 4.0). The 2,400 street pictures we trained on are varied copies of about 1,000 photos
 - Clean desert photos: the desert folder of a public landscape photo set. We used them for training and testing only and do not share them here
-- Online check: Google Gemini
+- Online check: Google Gemini. Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
+- Rules and fines: [Gulf Today](https://www.gulftoday.ae/news/2026/01/02/al-dhafra-municipality-urges-public-to-avoid-fines-on-camping-in-public-places) and [Gulf News](https://gulfnews.com/living-in-uae/ask-us/abu-dhabi-cracks-down-on-littering-with-fines-up-to-dh4000-what-you-need-to-know-1.500040831). Emergency numbers: [the UAE government](https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies)
 - [ONNX Runtime Web](https://onnxruntime.ai/) by Microsoft (MIT), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT), Alexandria font (SIL Open Font License)

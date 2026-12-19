@@ -267,7 +267,7 @@ const sky = (
 <path d="M0 596C70 560 120 520 190 520c64 0 92 46 210 22v278H0z" fill="#b5654f"/><path class="d" d="M0 596C70 560 120 520 190 520c64 0 92 46 210 22v278H0z" fill="#dd9d5c"/>
 <path d="M190 520c-30 34-20 62-74 92 60-8 130-34 284-30v-40c-118 24-146-22-210-22z" fill="#8d4a4d"/><path class="d" d="M190 520c-30 34-20 62-74 92 60-8 130-34 284-30v-40c-118 24-146-22-210-22z" fill="#c67f45"/>
 <path d="M0 668c96-44 190-14 262-34 58-16 96-30 138-24v210H0z" fill="#7a3f49"/><path class="d" d="M0 668c96-44 190-14 262-34 58-16 96-30 138-24v210H0z" fill="#efb873"/>
-<g class="tent"><path d="M62 662l44-74 44 70z" fill="#2c264e"/><path d="M106 588l-11 73 22-1z" fill="#ffc531"/><path d="M106 588l44 70-33 2z" fill="#3c3465"/></g></svg>`;
+${CAMP}</svg>`;
 const setP = (p) => document.documentElement.style.setProperty('--p', p);
 
 const app = $('#app');
@@ -276,12 +276,17 @@ function show(name, html) {
   cleanup && cleanup();
   cleanup = null;
   S.scr = name;
+  app.querySelectorAll('.conf').forEach((c) => c.remove());
+  app.dataset.done = name === 'home' && S.st === 'done' ? '1' : '';
   const s = app.querySelector('.scr');
   s.className = 'scr in';
   s.id = name === 'cam' ? 'cam' : 'scr';
   s.innerHTML = html;
   s.scrollTop = 0;
   void s.offsetWidth;
+  tabs(null);
+  const k = name === 'home' ? s.querySelector('.card') : name === 'welcome' ? s.querySelector('.low') : null;
+  app.style.setProperty('--card', k ? Math.max(0, k.offsetHeight + (name === 'home' ? 36 : -34)) + 'px' : '0px');
 }
 const bar = (l, r = '') => `<div class="bar">${l}<span style="display:flex;gap:8px">${r}</span></div>`;
 const langB = () => `<button class="pill" data-do="lang" lang="${L === 'ar' ? 'en' : 'ar'}">${t('lang')}</button>`;
@@ -338,7 +343,7 @@ const arr = () => mem.get('arr', null);
 function home() {
   const st = S.st,
     A = arr(),
-    total = mem.get('total', 0),
+    last = mem.get('trips', []).find((x) => x.n),
     n = alive().length,
     g = n - togo(),
     p = { idle: 0, pick: n ? 0.08 + (0.62 * g) / n : 0.1, wait: 0.82, no: 0.4, done: 1 }[st];
@@ -360,25 +365,39 @@ function home() {
   <div class="card"><ul class="steps">${['s1', 's2', 's3'].map((k, i) => `<li class="${i < step ? 'on' : i === step ? 'now' : ''}"><i></i>${t(k)}</li>`).join('')}</ul>
   ${
     st === 'idle'
-      ? `<button class="go" id="main">${ic('cam')}${t('check')}</button>${A ? '' : `<button class="go soft" id="arrive">${t('arrive')}</button>`}<button class="txt" id="samp">${t('sample')}</button>${total ? `<p class="fine" style="color:var(--mute)">${t('total', { n: total })}</p>` : ''}`
+      ? `${last ? `<p class="next"><b>${t('next')}</b> ${esc(tipFor(last.k))}</p>` : ''}<button class="go" id="main">${ic('cam')}${t('check')}</button><div class="tiles">${A ? '' : `<button class="go soft" id="arrive">${t('arrive')}</button>`}<button class="go soft" id="repo">${t('repBtn')}</button></div><button class="txt" id="samp">${t('sample')}</button>`
       : st === 'pick'
         ? `<button class="go" id="main">${t('resume')}</button><button class="txt" id="new">${t('again')}</button>`
         : st === 'no'
           ? `<button class="go" id="main">${ic('cam')}${t('after')}</button><button class="txt" id="new">${t('again')}</button>`
           : st === 'wait'
             ? `<button class="go" id="main">${t('show')}</button><button class="txt" id="new">${t('again')}</button>`
-            : `<button class="go" id="main">${ic('share')}${t('share')}</button><button class="txt" id="new">${t('again')}</button>`
+            : `<button class="go" id="main">${t('seeRep')}</button><button class="txt" id="new">${t('again')}</button>`
   }</div>`,
   );
+  tabs('camp');
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
       const f = app.querySelector('.fg');
       f && (f.style.strokeDashoffset = C * (1 - p));
     }),
   );
-  on('#main', { idle: () => camera(false), pick: () => pick(), no: () => camera(true), wait: pass, done: shareIt }[st]);
+  on(
+    '#main',
+    {
+      idle: () => camera(false),
+      pick: () => pick(),
+      no: () => camera(true),
+      wait: pass,
+      done: () => {
+        const l = mem.get('trips', []);
+        trip(l[0], l[1]);
+      },
+    }[st],
+  );
   on('#samp', () => sample(false));
   on('#arrive', () => camera('arr'));
+  on('#repo', () => camera('rep'));
   on('#new', reset);
   if (st === 'done') confetti();
   side();
@@ -416,7 +435,7 @@ async function camera(mode) {
   const after = mode === true;
   show(
     'cam',
-    `<video playsinline muted autoplay></video><div class="fr" hidden><i></i><i></i><i></i><i></i></div>${bar(`<button class="round" id="cx" aria-label="${t('back')}">${ic('x')}</button>`)}<p class="say">${t(after ? 'camA' : mode === 'arr' ? 'camR' : 'camH')}</p>
+    `<video playsinline muted autoplay></video><div class="fr" hidden><i></i><i></i><i></i><i></i></div>${bar(`<button class="round" id="cx" aria-label="${t('back')}">${ic('x')}</button>`)}<p class="say">${t(after ? 'camA' : mode === 'arr' ? 'camR' : mode === 'rep' ? 'camL' : 'camH')}</p>
   <div class="shoot"><label class="gal"><span class="round">${ic('img')}</span>${t('gallery')}<input type="file" accept="image/*" id="file" class="vh"></label><button class="shut" id="shut" aria-label="${t('take')}" disabled><i></i></button><span></span></div>`,
   );
   worker().postMessage({ type: 'load' });
@@ -480,7 +499,7 @@ async function camera(mode) {
     $('#cam .bar').style.zIndex = 3;
     app.querySelector('.say').hidden = app.querySelector('.shoot').hidden = true;
     l.children[1].onclick = () => $('#file').click();
-    if (mode === 'arr') l.children[2].remove();
+    if (mode === 'arr' || mode === 'rep') l.children[2].remove();
     else l.children[2].onclick = () => sample(after);
   }
 }
@@ -625,7 +644,7 @@ function taps(cv, dets, opt) {
 
 async function check(cv, mode) {
   const after = mode === true,
-    arrive = mode === 'arr';
+    arrive = mode === 'arr' || mode === 'rep';
   show(
     'scan',
     `${photo(cv, [], { marks: false, scan: true })}<div class="card"><div class="more" id="say" role="status"></div><div class="meter"><i id="ld"></i></div></div>`,
@@ -669,7 +688,11 @@ async function check(cv, mode) {
   let how = 'onlyPhone',
     go = !!CLOSER && navigator.onLine && mem.get('closer', null);
   const draw = (first, was) =>
-    after ? resultAfter(cv, dets, first) : arrive ? arrival(cv, dets, was) : result(cv, dets, first, was);
+    after
+      ? resultAfter(cv, dets, first)
+      : arrive
+        ? (mode === 'rep' ? report : arrival)(cv, dets, was)
+        : result(cv, dets, first, was);
   draw(true);
   if (CLOSER && navigator.onLine && go === null) {
     go = await askCloser();
@@ -701,12 +724,13 @@ async function check(cv, mode) {
       ).map((d) => (gone.some((x) => share(x.b, d.b).iou > 0.3) ? { ...d, no: true } : d));
     dets = byPlace([...m, ...mineD.filter((d) => !m.some((x) => share(x.b, d.b).ins > 0.5))]);
     S.how = how;
-    if (S.scr === 'result' || S.scr === 'after' || S.scr === 'arrival') {
+    if (S.scr === 'result' || S.scr === 'after' || S.scr === 'arrival' || S.scr === 'report') {
       const was = S.was;
       draw(false, was);
     }
   };
-  const here = () => S.run === my && (S.scr === 'result' || S.scr === 'after' || S.scr === 'arrival');
+  const here = () =>
+    S.run === my && (S.scr === 'result' || S.scr === 'after' || S.scr === 'arrival' || S.scr === 'report');
   try {
     let g;
     if (after) {
@@ -808,12 +832,14 @@ function result(cv, dets, first, was = 0) {
     b.textContent = t(n ? 'begin' : 'send');
     b.onclick = n
       ? () => {
+          S.k0 = countKinds(alive());
           S.st = 'pick';
           S.sel = -1;
           dets.forEach((d) => (d.got = false));
           pick();
         }
       : () => {
+          S.k0 = {};
           S.left = 0;
           submit();
         };
@@ -1153,7 +1179,7 @@ function pass() {
 }
 function approved() {
   S.st = 'done';
-  mem.set('total', mem.get('total', 0) + firstN());
+  saveTrip();
   buzz([40, 60, 40, 60, 120]);
   tone(0, true);
   home();
@@ -1190,10 +1216,10 @@ function ranger(id) {
   const ok = l.filter((x) => x.st === 'ok');
   show(
     'ranger',
-    `${bar(`<button class="round" id="cx" aria-label="${t('back')}">${ic('back')}</button><b style="font-size:19px;font-weight:800;margin-inline-end:auto">${t('rTitle')}</b>`, langB())}<div class="day"><div><b>${l.length}</b><span>${t('rPass')}</span></div><div><b>${ok.length}</b><span>${t('rOk')}</span></div><div><b>${ok.reduce((s, x) => s + x.f, 0)}</b><span>${t('rItems')}</span></div></div>
+    `${bar(`<b style="font-size:19px;font-weight:800;margin-inline-end:auto">${t('rTitle')}</b>`, langB())}<div class="day"><div><b>${l.length}</b><span>${t('rPass')}</span></div><div><b>${ok.length}</b><span>${t('rOk')}</span></div><div><b>${ok.reduce((s, x) => s + x.f, 0)}</b><span>${t('rItems')}</span></div></div>
   <div class="list">${l.length ? l.map((x) => `<button class="row ${x.st === 'ok' ? 'ok' : x.st === 'no' ? 'no' : ''}" data-p="${esc(x.i)}"><span class="dot">${x.st === 'ok' ? '✓' : x.st === 'no' ? '!' : x.f}</span><span><b>${esc(x.s)}</b><small>${t('sFound', { a: x.f, b: x.l })} · ${ago(x.t)}</small></span>${x.st === 'new' && worry(x) ? `<em>${t('look1')}</em>` : ''}</button>`).join('') + `<button class="txt" id="csv" style="color:#fff">${t('csv')}</button>` : `<div class="home" style="padding-top:12vh"><h1>${t('rEmpty')}</h1><p>${t('rEmptyP')}</p></div>`}</div>`,
   );
-  on('#cx', home);
+  tabs('ranger');
   on('#csv', exportList);
   app.querySelectorAll('[data-p]').forEach((b) => (b.onclick = () => ranger(b.dataset.p)));
 }
@@ -1408,7 +1434,17 @@ function setLang() {
   document.documentElement.dir = T[L].dir;
   mem.set('lang', L);
 }
-const again = { welcome, home, result: () => result(S.base, S.dets), pick, pass, ranger: () => ranger() };
+const again = {
+  welcome,
+  home,
+  guide,
+  trips,
+  trip: trips,
+  result: () => result(S.base, S.dets),
+  pick,
+  pass,
+  ranger: () => ranger(),
+};
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]');
   if (!b) return;

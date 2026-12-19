@@ -1,9 +1,10 @@
-const SAVE = 'cleancheck-app-6';
+const SAVE = 'cleancheck-app-7';
 const SHELL = [
   './',
   'index.html',
   'qrcode.js',
   'src/app.js',
+  'src/trip.js',
   'src/text.js',
   'src/style.css',
   'src/fonts.css',

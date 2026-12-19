@@ -15,7 +15,11 @@ PASS  The pass opens on a second phone
 PASS  The ranger sees what was there on arrival
 PASS  A wrong code does not return the deposit
 PASS  The ranger's code returns the (pretend) deposit
-PASS  The app keeps a running total
+PASS  The trip report shows what the litter was made of
+PASS  It gives one thing to change next time
+PASS  The trip is saved
+PASS  The packing list remembers ticks
+PASS  A litter report counts litter that is not yours
 PASS  Arabic turns the app right to left
 Page errors: none
 

@@ -111,10 +111,25 @@ const check = (name, ok) => {
   check('a wrong code does not return the deposit', (await home(camper)) !== 'Your AED 100 is back');
   await type(code);
   check('the ranger’s code returns the (pretend) deposit', (await home(camper)) === 'Your AED 100 is back');
+  await camper.click('#main');
   check(
-    'the app keeps a running total',
-    (await camper.evaluate(() => JSON.parse(localStorage.getItem('cc5_total')))) === 8,
+    'the trip report shows what the litter was made of',
+    (await camper.locator('.rep b').innerText()) === '8' && (await camper.locator('.bars li').count()) > 1,
   );
+  check('it gives one thing to change next time', (await camper.locator('.tipc p').innerText()).length > 10);
+  await camper.click('[data-k=trips]');
+  check('the trip is saved', (await camper.locator('.list .row').count()) === 1);
+  await camper.click('[data-k=guide]');
+  await camper.locator('.pk button').first().click();
+  check('the packing list remembers ticks', /1\/10/.test(await camper.locator('summary').first().innerText()));
+  await camper.click('[data-k=camp]');
+  await camper.click('#new');
+  await camper.click('#repo');
+  await camper.setInputFiles('#file', path.join(__dirname, 'sample-before.jpg'));
+  await camper.waitForSelector('#loc', { timeout: 60000 });
+  await camper.waitForTimeout(1600);
+  check('a litter report counts litter that is not yours', (await camper.locator('#n').innerText()) === '8');
+  await camper.click('#cx');
   await camper.click('[data-do=lang]');
   check('Arabic turns the app right to left', (await camper.evaluate(() => document.documentElement.dir)) === 'rtl');
   check('no page errors', !errors.length);
