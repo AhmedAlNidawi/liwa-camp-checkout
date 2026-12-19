@@ -24,7 +24,7 @@ Track 1: Environment · Falcon Labs · [Back to the README](README.md)
 5. Open **See your trip report**, then look at **Guide** and **Trips** at the bottom.
 6. **Try to cheat:** take the after photo somewhere very different. With internet on, the ranger sees whether the AI thinks it is the same place.
 
-No time? [`Working-core-demo.mp4`](Working-core-demo.mp4) shows the whole thing in under a minute.
+No time? [`Working-core-demo.mp4`](Working-core-demo.mp4) shows the whole thing in just over a minute.
 
 ## What is real and what is not
 
@@ -133,7 +133,7 @@ Other projects use before and after photos at campsites too, and we name them in
 
 ## What we did not make ourselves
 
-We started from existing models and photo sets, the online check uses Google Gemini, and we used AI tools to train the model. Everything is credited in the [README](README.md#credits).
+We started from existing models and photo sets, the online check uses Google Gemini, and we used AI tools train the model. Everything is credited in the [README](README.md#credits).
 
 ## How the work went
 
