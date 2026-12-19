@@ -1,14 +1,46 @@
 CleanCheck: automated browser checks
-15 December 2026, Chrome, at phone size (390 x 844) and laptop size (1280 x 900)
+19 December 2026, Chrome, at phone size (390 x 844) and laptop size (1366 x 768)
 
-PASS  The guide shows the right instruction at each of the seven steps
-PASS  A littered sample scene fails, lists what was left, and the deposit stays held
-PASS  The dashboard shows campsite TM-A-014 as flagged
-PASS  A clean rescan passes and the simulated deposit is returned
-PASS  The dashboard shows campsite TM-A-014 as verified clean
-PASS  The guide is also shown in Arabic
-PASS  No sideways scrolling at either size
+FINDING THE PHOTO BUTTON
+PASS  The first button on the page opens the photo picker
+PASS  "Skip to the photo" goes straight to the photo step in the app
+PASS  "Check another photo" opens the photo picker again
+
+THE AI RESULT
+PASS  A real photo of a bottle on sand is found and counted
+PASS  A real photo of a can is caught through the phone screen
+PASS  Tapping the photo adds something the AI missed
+PASS  The cross removes a mistake
+PASS  The marked picture can be saved
+PASS  A photo is still checked with the internet off, once the models have loaded
+
+CHECKOUT
+PASS  Items from the AI, the camper's taps and the checklist all join the pick-up list
+PASS  The deposit stays held and the dashboard shows the site as flagged
+PASS  A clean scene is not approved by the AI alone. It waits for a ranger
+PASS  Ranger approval returns the simulated deposit
+PASS  The camper can say the AI is wrong, and a ranger decides
+PASS  The ranger can refuse, and the deposit stays held
+
+PAGE
+PASS  Arabic switches the page to right-to-left, with no English sentences left
+PASS  No sideways scrolling at either size, in either language
 Page errors: none
 
-Not checked: AI analysis of uploaded photos (outside scripts were blocked during these checks) and the separate console.html screen.
+AI ACCURACY (the AI files used by the site, in real Chrome)
+Litter on a sandy beach:             found in 194 of 200 photos (97%), 274 of 352 single items (78%)
+Litter on streets and grass:         found in 68 of 86 photos (79%), 96 of 245 single items (39%)
+Wide shots, litter looks small:      found in 99 of 110 photos (90%), 104 of 130 single items (80%)
+Clean desert photos:                 marked by mistake 14 of 200 (7%)
+Clean street and grass ground:       marked by mistake 10 of 120 (8%)
+Beach sand, no labelled litter:      marked 18 of 91 (20%), some of it real litter nobody had labelled
+Wide beach shots, no labelled litter: marked 28 of 60 (47%), some of it real litter nobody had labelled
+
+COUNTING, photos that really have two or more items
+57 beach photos:                     209 items, counted 155 before the tester's feedback, 191 now
+53 street and grass photos:          212 items, counted 84 before the tester's feedback, 93 now
+
+None of these photos were used to train our model. Some come from the same photo sets.
+
+Not checked: photos taken on Liwa sand, real phones, and the separate console.html screen.
 These are technical checks. They are not human testing.
